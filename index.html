@@ -430,7 +430,9 @@ document.getElementById("jsonFile").addEventListener("change",async e=>{
  if(!file)return;
  try{
   const data=JSON.parse(await file.text());
-  importRecords(data);
+  const raw = Array.isArray(data) ? data : (Array.isArray(data.numberAnalyzerData) ? data.numberAnalyzerData : []);
+const items = raw.map(x => typeof x === "number" ? {number:x} : x);
+importRecords(items);
  }catch(err){alert("Invalid JSON file.");}
  e.target.value="";
 });
