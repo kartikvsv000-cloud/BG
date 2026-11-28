@@ -1,301 +1,209 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="gu">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Number AI Analyzer — 5 Level</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number AI Analyzer – 5 Level</title>
 <style>
 :root{--bg:#0b1020;--panel:#141c31;--panel2:#1b2740;--text:#eef3ff;--muted:#9aa9c4;--line:#2b3957;--green:#27c281;--red:#ff6577;--yellow:#f4c45e;--blue:#70a7ff}
 *{box-sizing:border-box}
 body{margin:0;background:linear-gradient(135deg,#0b1020,#111a30);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial}
-.wrap{max-width:1200px;margin:auto;padding:18px}
-.head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
-h1{font-size:25px;margin:0}
-h2{font-size:17px;margin:0 0 13px}
+.wrap{max-width:1200px;margin:auto;padding:16px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:24px;margin:0}
+h2{font-size:17px;margin:0 0 12px}
 .sub,.muted,small{color:var(--muted)}
 .sub{margin-top:4px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
-.panel,.stat{background:rgba(20,28,49,.96);border:1px solid var(--line);border-radius:14px;padding:15px;min-width:0}
-.stat .label{font-size:12px;color:var(--muted)}
-.stat .value{font-size:25px;font-weight:750;margin-top:5px}
-.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:12px;margin-bottom:12px}
-.big{font-size:32px;font-weight:850;letter-spacing:.5px;margin:8px 0}
+.actions,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+button,.filebtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:9px;font-weight:650;cursor:pointer}
+button.primary{background:#2455a6;border-color:#3975d3}
+button.danger{background:#662b39;border-color:#a84256}
+button:disabled{opacity:.5;cursor:not-allowed}
+.filebtn{display:inline-flex;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stat,.panel{background:rgba(20,28,49,.97);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.label{font-size:12px;color:var(--muted)}
+.value{font-size:25px;font-weight:800;margin-top:4px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.big{font-size:32px;font-weight:850;margin:8px 0}
 .green{color:var(--green)}
 .red{color:var(--red)}
 .yellow{color:var(--yellow)}
 .blue{color:var(--blue)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.between{justify-content:space-between}
-button,.filebtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:9px;font-weight:650;cursor:pointer}
-button:hover,.filebtn:hover{filter:brightness(1.15)}
-button.primary{background:#2455a6;border-color:#3975d3}
-button.good{background:#145b43;border-color:#238b66}
-button.danger{background:#662b39;border-color:#a84256}
-input{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0d1528;color:var(--text);font-size:16px}
-.entry{display:flex;gap:8px;margin:10px 0}
-.entry input{max-width:150px}
-.numkeys{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:10px}
-.numkeys button{padding:10px 2px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:9px 7px;border-bottom:1px solid var(--line);text-align:left}
-th{color:var(--muted);font-weight:650}
-.scroll{overflow:auto;max-height:360px}
-.pill{display:inline-block;padding:4px 8px;border-radius:99px;background:#253653;font-size:12px}
-.bar{height:8px;background:#263550;border-radius:20px;overflow:hidden;margin-top:7px}
+.pill{display:inline-block;padding:4px 9px;border-radius:99px;background:#253653;font-size:12px}
+.bar{height:8px;background:#263550;border-radius:20px;overflow:hidden;margin:8px 0}
 .bar span{display:block;height:100%;background:var(--blue)}
-.history{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
-.chip{width:29px;height:29px;border-radius:7px;display:grid;place-items:center;font-weight:750;background:#33415d}
-.chip.b{background:#185b47}
-.chip.s{background:#75402d}
 .notice{padding:10px 12px;background:#2c2a1e;border:1px solid #66552c;border-radius:10px;color:#f6dfa0;font-size:13px;line-height:1.5}
+.entry{display:flex;gap:8px;margin:10px 0}
+input[type=number]{width:145px;max-width:60%;padding:11px;border-radius:9px;border:1px solid var(--line);background:#0d1528;color:var(--text);font-size:16px}
+.numkeys{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.numkeys button{padding:12px 4px}
 .levels{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
-.lvl{padding:10px 5px;text-align:center;background:#1a2740;border:1px solid var(--line);border-radius:9px}
+.lvl{padding:10px 4px;text-align:center;background:#1a2740;border:1px solid var(--line);border-radius:9px}
 .lvl.active{border-color:var(--yellow);box-shadow:0 0 0 1px var(--yellow) inset}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted)}
+.scroll{overflow:auto;max-height:360px}
+.history{display:flex;gap:5px;flex-wrap:wrap}
+.chip{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-weight:750;background:#75402d}
+.chip.win{background:#185b47}
+.chip.loss{background:#75402d}
 .section{margin-bottom:12px}
-@media(max-width:800px){
+.smalltext{font-size:12px;color:var(--muted);line-height:1.5}
+.freqrow{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;margin:7px 0}
+.freqrow .bar{margin:0}
+@media(max-width:760px){
 .grid{grid-template-columns:repeat(2,1fr)}
 .layout{grid-template-columns:1fr}
-}
-@media(max-width:430px){
-.wrap{padding:11px}
+.wrap{padding:10px}
 h1{font-size:21px}
-.numkeys{grid-template-columns:repeat(5,1fr)}
-.levels{gap:4px}
-.lvl{font-size:12px;padding:8px 2px}
-.stat .value{font-size:21px}
+.value{font-size:22px}
 }
 </style>
 </head>
 
 <body>
-<div class="wrap">
+<main class="wrap">
 
-<div class="head">
+<header class="head">
 <div>
 <h1>🎯 Number AI Analyzer</h1>
-<div class="sub">5-Level Cycle · Pattern Discovery · Statistical Dashboard</div>
+<div class="sub">5-Level Cycle · Auto Pattern Discovery · Historical Dashboard</div>
 </div>
-
 <div class="actions">
 <button onclick="exportJSON()">Export JSON</button>
-<label class="filebtn">
-Import JSON
+<label class="filebtn">Import JSON
 <input id="importFile" type="file" accept=".json,application/json" hidden onchange="importJSON(event)">
 </label>
 <button onclick="undoLast()">Undo</button>
 </div>
-</div>
+</header>
 
 <div class="grid">
-<div class="stat">
-<div class="label">TOTAL RESULTS</div>
-<div class="value" id="total">0</div>
-</div>
-<div class="stat">
-<div class="label">CURRENT LEVEL</div>
-<div class="value" id="levelStat">1 / 5</div>
-</div>
-<div class="stat">
-<div class="label">TRADE WIN RATE</div>
-<div class="value" id="winRate">—</div>
-</div>
-<div class="stat">
-<div class="label">FAILED CYCLES</div>
-<div class="value" id="failed">0</div>
-</div>
+<div class="stat"><div class="label">TOTAL RESULTS</div><div class="value" id="total">0</div></div>
+<div class="stat"><div class="label">CURRENT LEVEL</div><div class="value" id="levelStat">1 / 5</div></div>
+<div class="stat"><div class="label">5-LEVEL WIN RATE</div><div class="value" id="winRate">—</div></div>
+<div class="stat"><div class="label">FAILED CYCLES</div><div class="value" id="failed">0</div></div>
 </div>
 
 <div class="layout">
-
 <section class="panel">
 <h2>🤖 AI Final Decision</h2>
-
-<div class="row between">
-<span class="muted">Prediction</span>
-<span class="pill" id="signal">WAIT</span>
-</div>
-
-<div class="big" id="prediction">WAIT</div>
-
-<div class="row between">
-<span class="muted">Estimated probability</span>
-<b id="probability">—</b>
-</div>
-
-<div class="row between" style="margin-top:7px">
-<span class="muted">Signal strength</span>
-<b id="strength">Insufficient data</b>
-</div>
-
-<div class="row between" style="margin-top:7px">
-<span class="muted">Matched samples</span>
-<b id="samples">0</b>
-</div>
-
-<div class="bar">
-<span id="probBar" style="width:0%"></span>
-</div>
-
-<p id="reason" class="muted">Add historical results to start analysis.</p>
-
-<div class="notice">
-TAKE TRADE માત્ર ત્યારે જ આવશે જ્યારે sample size, historical pattern evidence અને walk-forward performance threshold પૂરા થાય. Probability guarantee નથી.
-</div>
+<div class="row between"><span class="muted">Signal</span><span class="pill" id="signal">WAIT</span></div>
+<div class="big yellow" id="prediction">WAIT</div>
+<div class="row between"><span class="muted">Estimated pattern probability</span><b id="probability">—</b></div>
+<div class="row between"><span class="muted">Matched samples</span><b id="samples">0</b></div>
+<div class="row between"><span class="muted">Signal strength</span><b id="strength">Insufficient data</b></div>
+<div class="bar"><span id="probBar" style="width:0%"></span></div>
+<p class="muted" id="reason">Historical results import કરો અથવા નવા results ઉમેરો.</p>
+<div class="notice">TAKE TRADE માત્ર strict sample અને walk-forward test thresholds પસાર થાય ત્યારે. Random game માં past results future outcome ની guarantee આપતા નથી.</div>
 </section>
 
 <section class="panel">
 <h2>📥 Add New Result (0–9)</h2>
-
 <div class="entry">
-<input id="numberInput" type="number" min="0" max="9" placeholder="Enter 0–9">
+<input id="numberInput" type="number" min="0" max="9" inputmode="numeric" placeholder="Enter 0–9">
 <button class="primary" onclick="addFromInput()">Add Result</button>
 </div>
-
 <div class="numkeys" id="numkeys"></div>
-
-<div class="muted" style="margin-top:10px">
-Rule: 0–4 = SMALL · 5–9 = BIG. Result ઉમેરતાં પહેલાંની pending prediction evaluate થશે.
-</div>
-
-<div class="row" style="margin-top:12px">
-<b>Current level:</b>
-<span id="currentLevel" class="pill">LEVEL 1</span>
-<b>Cycle losses:</b>
-<span id="cycleLosses">0</span>
+<p class="smalltext">0–4 = SMALL · 5–9 = BIG. નવા result પહેલાંની pending TAKE TRADE prediction settle થશે. WAIT હોય તો Level બદલાશે નહીં.</p>
+<div class="row">
+<b>Current Level:</b><span class="pill" id="currentLevel">LEVEL 1</span>
+<b>Cycle losses:</b><span id="cycleLosses">0</span>
 </div>
 </section>
-
 </div>
 
 <section class="panel section">
 <h2>📊 5-Level Win/Loss Cycle</h2>
 <div class="levels" id="levels"></div>
-
 <div class="row between" style="margin-top:12px">
 <span>Cycle status: <b id="cycleStatus">Ready</b></span>
-<span>Total trades: <b id="tradeCount">0</b></span>
+<span>Settled trades: <b id="tradeCount">0</b></span>
 </div>
-
-<div class="muted" style="margin-top:6px">
-WIN → Level 1 reset · LOSS → આગળનું Level · WAIT → Level unchanged · Level 5 LOSS → Failed Cycle અને નવી Cycle Level 1થી.
-</div>
+<p class="smalltext">WIN → Level 1 reset · LOSS → આગળનું Level · WAIT → Level unchanged · Level 5 LOSS → Failed Cycle ગણાશે અને નવી Cycle Level 1થી શરૂ થશે. Stake વધારવાની જરૂર નથી.</p>
 </section>
 
 <div class="layout">
-
 <section class="panel">
-<h2>🔢 Top 5 Likely Numbers</h2>
+<h2>🔢 Top 5 Numbers (Frequency)</h2>
 <div id="topNumbers"></div>
+<p class="smalltext">આ ranking historical frequency છે; next result ની probability નથી.</p>
 </section>
-
 <section class="panel">
-<h2>📈 Historical Frequency</h2>
+<h2>📈 Historical Frequency 0–9</h2>
 <div id="frequency"></div>
 </section>
-
 </div>
 
 <div class="layout">
-
 <section class="panel">
-<h2>🧠 Auto-discovered Sequence Patterns</h2>
-
-<div class="muted" style="margin-bottom:8px">
-History માંથી recurring suffix patterns અને તેમના પછીના outcomes.
-</div>
-
+<h2>🧠 Auto-discovered Patterns</h2>
+<p class="smalltext">Complete history માંથી exact-number અને BIG/SMALL sequences શોધે છે.</p>
 <div class="scroll">
 <table>
-<thead>
-<tr>
-<th>Pattern</th>
-<th>BIG</th>
-<th>SMALL</th>
-<th>Total</th>
-<th>Leading side</th>
-<th>Rate</th>
-</tr>
-</thead>
+<thead><tr><th>Pattern</th><th>BIG</th><th>SMALL</th><th>Samples</th><th>Leading</th><th>Rate</th></tr></thead>
 <tbody id="patterns"></tbody>
 </table>
 </div>
 </section>
-
 <section class="panel">
 <h2>🎯 Level-wise Statistics</h2>
-
 <div class="scroll">
 <table>
-<thead>
-<tr>
-<th>Level</th>
-<th>W</th>
-<th>L</th>
-<th>Win rate</th>
-</tr>
-</thead>
+<thead><tr><th>Level</th><th>W</th><th>L</th><th>Win rate</th></tr></thead>
 <tbody id="levelStats"></tbody>
 </table>
 </div>
-
-<h2 style="margin-top:17px">Last 50 W/L</h2>
-<div id="last50" class="history"></div>
+<h2 style="margin-top:15px">Last 50 W/L</h2>
+<div class="history" id="last50"></div>
 </section>
-
 </div>
 
-<section class="panel section">
+<div class="layout">
+<section class="panel">
 <h2>🧪 Walk-Forward Backtest</h2>
-
-<div class="row between">
-<span class="muted">Sequential test on unseen next results</span>
-<b id="backtestScore">—</b>
-</div>
-
-<div class="muted" id="backtestInfo" style="margin-top:7px">
-At least 30 historical results recommended. Backtest uses only data before each tested result.
-</div>
+<div class="row between"><span class="muted">Out-of-sample accuracy</span><b id="backtestScore">—</b></div>
+<p class="smalltext" id="backtestInfo">History પરથી sequential test થશે; દરેક test વખતે માત્ર અગાઉના results વપરાશે.</p>
 </section>
+<section class="panel">
+<h2>📚 Imported Legacy Records</h2>
+<div class="row between"><span class="muted">Old prediction records</span><b id="legacyCount">0</b></div>
+<div class="row between"><span class="muted">Legacy win rate</span><b id="legacyRate">—</b></div>
+<p class="smalltext">જૂના records preserve કરેલા છે. તેમાં Level data ન હોવાથી તેમને નવા 5-Level statistics માં ભેળવવામાં આવતા નથી.</p>
+</section>
+</div>
 
 <section class="panel section">
-
 <div class="row between">
 <h2>🗂️ Recent History</h2>
 <button class="danger" onclick="clearHistory()">Clear All</button>
 </div>
-
 <div class="scroll">
 <table>
-<thead>
-<tr>
-<th>#</th>
-<th>Number</th>
-<th>Side</th>
-<th>Prediction result</th>
-<th>Level</th>
-</tr>
-</thead>
+<thead><tr><th>#</th><th>Number</th><th>Side</th><th>Settled Trade</th></tr></thead>
 <tbody id="historyTable"></tbody>
 </table>
 </div>
-
 </section>
 
-<p class="muted" style="font-size:12px;line-height:1.5">
-Important: જો game ના 0–9 outcomes independent અને random હોય, તો historical pattern આગળનું result વિશ્વસનીય રીતે predict નહીં કરે. 5-Level system માત્ર tracking છે; તે probability અથવા જીત વધારતું નથી. Stake વધારીને loss recover કરવાનો પ્રયાસ ન કરવો.
-</p>
-
-</div>
+<p class="smalltext">Statistical caution: જો 0–9 results independent અને uniformly random હોય, તો BIG/SMALL baseline આશરે 50% છે. Historical frequency, sequence matching અથવા 5-Level progression પોતે future odds વધારતા નથી. આ analyzer guaranteed winning system નથી.</p>
+</main>
 
 <script>
-"use strict";
+'use strict';
 
 const $=id=>document.getElementById(id);
-const STORE="number_ai_analyzer_v1";
+const STORE='number_ai_analyzer_v2';
+const side=n=>Number(n)>=5?'BIG':'SMALL';
+const pct=x=>Number.isFinite(x)?(100*x).toFixed(1)+'%':'—';
 
 let state={
 history:[],
+legacyPredictionRecords:[],
 trades:[],
 level:1,
 cycleLosses:0,
@@ -304,327 +212,146 @@ pending:null,
 undo:[]
 };
 
-const side=n=>Number(n)>=5?"BIG":"SMALL";
-
-const pct=x=>
-Number.isFinite(x)?(x*100).toFixed(1)+"%":"—";
+function validNums(a){
+return Array.isArray(a)&&a.every(v=>
+Number.isInteger(Number(v))&&Number(v)>=0&&Number(v)<=9
+);
+}
 
 function save(){
-localStorage.setItem(STORE,JSON.stringify(state));
+try{
+localStorage.setItem(STORE,JSON.stringify({...state,undo:[]}));
+}catch(e){
+alert('Browser storage full. JSON Export કરીને backup રાખો.');
+}
 }
 
 function snapshot(){
 state.undo.push(JSON.stringify({...state,undo:[]}));
-if(state.undo.length>30)state.undo.shift();
+if(state.undo.length>25)state.undo.shift();
 }
 
-function load(){
+function normalizeRecords(a){
+if(!Array.isArray(a))return [];
+return a.filter(x=>x&&typeof x==='object').map(x=>({...x}));
+}
+
+// OLD + NEW JSON FORMAT SUPPORT
+
+function extractHistory(obj){
+const candidates=[
+obj?.history,
+obj?.numberAnalyzerData,
+obj?.results,
+obj?.numbers,
+obj?.data,
+obj?.numberAnalyzerData?.history
+];
+
+for(const a of candidates){
+if(validNums(a))return a.map(Number);
+
+if(Array.isArray(a)&&a.length&&a.every(x=>x&&typeof x==='object')){
+const vals=a.map(x=>x.actualNumber??x.number??x.result??x.value);
+if(validNums(vals))return vals.map(Number);
+}
+}
+
+if(Array.isArray(obj)&&validNums(obj))return obj.map(Number);
+
+throw new Error('આ JSON માં ઓળખી શકાય તેવી 0–9 history મળી નથી.');
+}
+
+function importJSON(e){
+const f=e.target.files?.[0];
+if(!f)return;
+
+const reader=new FileReader();
+
+reader.onload=()=>{
 try{
-const x=JSON.parse(localStorage.getItem(STORE));
-if(x&&Array.isArray(x.history))
-state={...state,...x,undo:[]};
-}catch(e){}
-}
+const obj=JSON.parse(reader.result);
+const incoming=extractHistory(obj);
 
-function cleanHistory(a){
-return Array.isArray(a)&&
-a.every(n=>Number.isInteger(Number(n))&&Number(n)>=0&&Number(n)<=9);
-}
-
-// PATTERN ANALYSIS
-
-function patternEvidence(arr,type,maxK,minK){
-
-let found=[];
-
-for(let k=minK;k<=maxK;k++){
-
-if(arr.length<k+1)continue;
-
-const key=type==="BS"
-?arr.slice(-k).map(n=>side(n)==="BIG"?"B":"S").join("")
-:arr.slice(-k).join("");
-
-let big=0;
-let small=0;
-let total=0;
-let nums=Array(10).fill(0);
-
-for(let i=k;i<arr.length;i++){
-
-const prev=type==="BS"
-?arr.slice(i-k,i).map(n=>side(n)==="BIG"?"B":"S").join("")
-:arr.slice(i-k,i).join("");
-
-if(prev===key){
-
-let n=arr[i];
-
-side(n)==="BIG"?big++:small++;
-nums[n]++;
-total++;
-
-}
-}
-
-if(total){
-
-found.push({
-key,
-type,
-k,
-big,
-small,
-total,
-nums,
-rate:Math.max(big,small)/total,
-choice:big===small?null:big>small?"BIG":"SMALL"
-});
-
-}
-
-}
-
-return found.sort((a,b)=>b.total-a.total||b.rate-a.rate);
-
-}
-
-// AUTOMATIC PATTERN DISCOVERY
-
-function discoverPatterns(arr){
-
-let rows=[];
-
-for(let k=1;k<=5;k++)
-rows.push(...patternEvidence(arr,"NUMBER",k,1));
-
-for(let k=2;k<=8;k++)
-rows.push(...patternEvidence(arr,"BS",k,2));
-
-return rows
-.filter(x=>x.total>=2)
-.sort((a,b)=>
-(b.total/(b.total+5))*b.rate-
-(a.total/(a.total+5))*a.rate
-)
-.slice(0,100);
-
-}
-
-// PREDICTION ENGINE
-
-function model(arr){
-
-if(arr.length<12){
-
-return {
-choice:null,
-prob:0.5,
-samples:0,
-reason:"ઓછામાં ઓછા 12 historical results ઉમેરો."
-};
-
-}
-
-let candidates=[
-...patternEvidence(arr,"NUMBER",5,1),
-...patternEvidence(arr,"BS",8,2)
-].filter(p=>p.total>=5&&p.choice);
-
-candidates.sort((a,b)=>
-(b.total/(b.total+12))*(b.rate-.5)-
-(a.total/(a.total+12))*(a.rate-.5)
+const legacy=normalizeRecords(
+obj?.predictionRecords??obj?.legacyPredictionRecords
 );
-
-if(!candidates.length){
-
-return {
-choice:null,
-prob:.5,
-samples:0,
-reason:"હાલની sequence માટે ઓછા matching samples છે."
-};
-
-}
-
-let best=candidates[0];
-
-let prob=Math.max(best.big,best.small)/best.total;
-
-// Conservative probability adjustment
-let adjusted=.5+(prob-.5)*(best.total/(best.total+12));
-
-return {
-choice:best.choice,
-prob:adjusted,
-samples:best.total,
-raw:prob,
-pattern:best,
-reason:`${best.type} pattern "${best.key}" ${best.total} વખત મળ્યો; તેમાં ${best.choice} વધુ આવ્યું.`
-};
-
-}
-
-// WALK FORWARD BACKTEST
-
-function walkForward(arr){
-
-let tested=0;
-let correct=0;
-let taken=0;
-let takenCorrect=0;
-
-for(let i=20;i<arr.length;i++){
-
-let m=model(arr.slice(0,i));
-
-if(m.choice){
-
-tested++;
-
-if(m.choice===side(arr[i]))correct++;
-
-if(m.samples>=20&&m.prob>=.56){
-
-taken++;
-
-if(m.choice===side(arr[i]))takenCorrect++;
-
-}
-
-}
-
-}
-
-return {
-tested,
-correct,
-taken,
-takenCorrect,
-accuracy:tested?correct/tested:0,
-takeAccuracy:taken?takenCorrect/taken:0
-};
-
-}
-
-// FINAL DECISION
-
-function prediction(){
-
-const m=model(state.history);
-const bt=walkForward(state.history);
-
-const enough=m.samples>=20;
-const edge=m.prob>=.56;
-const backtest=bt.taken>=10&&bt.takeAccuracy>=.53;
-
-const take=!!(m.choice&&enough&&edge&&backtest);
-
-return {...m,bt,take};
-
-}
-
-// ADD RESULT
-
-function addResult(n){
-
-n=Number(n);
-
-if(!Number.isInteger(n)||n<0||n>9)
-return alert("0 થી 9 વચ્ચેનો number દાખલ કરો.");
 
 snapshot();
 
-let outcome=null;
-let usedLevel=null;
+state.history=incoming;
+state.legacyPredictionRecords=legacy;
 
-if(state.pending){
+state.trades=Array.isArray(obj?.trades)
+?obj.trades.filter(t=>t&&['WIN','LOSS'].includes(t.outcome)&&Number(t.level)>=1&&Number(t.level)<=5)
+:[];
 
-outcome=side(n)===state.pending.choice?"WIN":"LOSS";
-
-usedLevel=state.pending.level;
-
-state.trades.push({
-outcome,
-level:usedLevel,
-number:n,
-prediction:state.pending.choice
-});
-
-if(outcome==="WIN"){
-
-state.level=1;
-state.cycleLosses=0;
-
-}
-
-else if(state.pending.take){
-
-state.cycleLosses++;
-
-if(state.level===5){
-
-state.failedCycles++;
-state.level=1;
-state.cycleLosses=0;
-
-}else{
-
-state.level++;
-
-}
-
-}
-
-}
-
-state.history.push(n);
+state.level=Math.max(1,Math.min(5,Number(obj?.level)||1));
+state.cycleLosses=Math.max(0,Number(obj?.cycleLosses)||0);
+state.failedCycles=Math.max(0,Number(obj?.failedCycles)||0);
 state.pending=null;
 
 render();
 save();
 
+alert('Import સફળ થયું. '+incoming.length.toLocaleString()+' historical results અને '+legacy.length.toLocaleString()+' legacy records લોડ થયા.');
+
+}catch(err){
+alert('Import error: '+err.message);
+}finally{
+e.target.value='';
+}
+};
+
+reader.readAsText(f);
 }
 
-function addFromInput(){
+// EXPORT JSON
 
-let v=$("numberInput").value;
+function exportJSON(){
+const out={
+format:'Number AI Analyzer Backup',
+version:2,
+exportedAt:new Date().toISOString(),
+history:state.history,
+numberAnalyzerData:state.history,
+predictionRecords:state.legacyPredictionRecords,
+legacyPredictionRecords:state.legacyPredictionRecords,
+trades:state.trades,
+level:state.level,
+cycleLosses:state.cycleLosses,
+failedCycles:state.failedCycles
+};
 
-if(v==="")return;
+const blob=new Blob([JSON.stringify(out)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
 
-addResult(v);
+a.href=url;
+a.download='number-ai-analyzer-backup-v2.json';
+a.click();
 
-$("numberInput").value="";
-
+setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-
-// UNDO
 
 function undoLast(){
+if(!state.undo.length)return alert('Undo માટે data નથી.');
 
-if(!state.undo.length)
-return alert("Undo માટે data નથી.");
-
-let prev=JSON.parse(state.undo.pop());
-
-state={...prev,undo:state.undo};
+const u=JSON.parse(state.undo.pop());
+state={...u,undo:state.undo};
 
 render();
 save();
-
 }
 
-// CLEAR HISTORY
-
 function clearHistory(){
-
-if(!confirm("બધા results અને statistics delete કરવા છે?"))
-return;
+if(!confirm('History, trades અને legacy records બધું clear કરવું છે? પહેલા Export JSON backup રાખો.'))return;
 
 snapshot();
 
 state={
 history:[],
+legacyPredictionRecords:[],
 trades:[],
 level:1,
 cycleLosses:0,
@@ -635,295 +362,406 @@ undo:state.undo
 
 render();
 save();
-
 }
 
-// EXPORT JSON
+// PATTERN ANALYSIS
 
-function exportJSON(){
+function patternMatches(arr,type,k){
+if(arr.length<=k)return null;
 
-let blob=new Blob(
-[JSON.stringify(state,null,2)],
-{type:"application/json"}
+const key=type==='BS'
+?arr.slice(-k).map(n=>side(n)==='BIG'?'B':'S').join('')
+:arr.slice(-k).join('');
+
+let big=0,small=0,total=0;
+let nums=Array(10).fill(0);
+
+for(let i=k;i<arr.length;i++){
+const prev=type==='BS'
+?arr.slice(i-k,i).map(n=>side(n)==='BIG'?'B':'S').join('')
+:arr.slice(i-k,i).join('');
+
+if(prev===key){
+const n=arr[i];
+if(side(n)==='BIG')big++;
+else small++;
+nums[n]++;
+total++;
+}
+}
+
+return total?{
+key,type,k,big,small,total,nums,
+rate:Math.max(big,small)/total,
+choice:big===small?null:big>small?'BIG':'SMALL'
+}:null;
+}
+
+function currentCandidates(arr){
+const out=[];
+
+for(let k=1;k<=5;k++){
+const p=patternMatches(arr,'NUMBER',k);
+if(p)out.push(p);
+}
+
+for(let k=2;k<=8;k++){
+const p=patternMatches(arr,'BS',k);
+if(p)out.push(p);
+}
+
+return out;
+}
+
+// COMPLETE HISTORY AUTO DISCOVERY
+
+function discoverPatterns(arr){
+const map=new Map();
+
+function add(key,type,n){
+const id=type+'|'+key;
+let p=map.get(id);
+
+if(!p){
+p={key,type,big:0,small:0,total:0};
+map.set(id,p);
+}
+
+if(side(n)==='BIG')p.big++;
+else p.small++;
+
+p.total++;
+}
+
+for(let k=1;k<=5;k++){
+for(let i=0;i+k<arr.length;i++){
+add(arr.slice(i,i+k).join(''),'NUMBER',arr[i+k]);
+}
+}
+
+const bs=arr.map(n=>side(n)==='BIG'?'B':'S');
+
+for(let k=2;k<=8;k++){
+for(let i=0;i+k<bs.length;i++){
+add(bs.slice(i,i+k).join(''),'BS',arr[i+k]);
+}
+}
+
+return [...map.values()]
+.filter(p=>p.total>=3)
+.map(p=>({
+...p,
+choice:p.big===p.small?'TIE':p.big>p.small?'BIG':'SMALL',
+rate:Math.max(p.big,p.small)/p.total
+}))
+.sort((a,b)=>b.total-a.total||b.rate-a.rate)
+.slice(0,30);
+}
+
+// PREDICTION MODEL
+
+function model(arr){
+arr=arr.slice(-2500);
+
+if(arr.length<30){
+return{
+choice:null,prob:.5,samples:0,
+reason:'ઓછામાં ઓછા 30 historical results જરૂરી છે.'
+};
+}
+
+const candidates=currentCandidates(arr)
+.filter(p=>p.total>=8&&p.choice);
+
+if(!candidates.length){
+return{
+choice:null,prob:.5,samples:0,
+reason:'હાલની sequence માટે પૂરતા matching samples નથી.'
+};
+}
+
+candidates.sort((a,b)=>
+(b.total/(b.total+20))*(b.rate-.5)-
+(a.total/(a.total+20))*(a.rate-.5)
 );
 
-let a=document.createElement("a");
+const p=candidates[0];
+const adjusted=.5+(p.rate-.5)*(p.total/(p.total+20));
 
-a.href=URL.createObjectURL(blob);
-a.download="number-ai-backup.json";
-a.click();
-
-URL.revokeObjectURL(a.href);
-
+return{
+choice:p.choice,
+prob:adjusted,
+samples:p.total,
+pattern:p,
+reason:`${p.type==='BS'?'B/S':'Number'} pattern ${p.key} ના ${p.total} historical matches; observed leading side ${p.choice}.`
+};
 }
 
-// IMPORT JSON
+// WALK-FORWARD BACKTEST
 
-function importJSON(e){
+function walkForward(arr){
+const start=Math.max(30,arr.length-60);
+let tested=0,correct=0;
 
-let f=e.target.files[0];
+for(let i=start;i<arr.length;i++){
+const m=model(arr.slice(Math.max(0,i-2500),i));
 
-if(!f)return;
+if(m.choice&&m.samples>=8){
+tested++;
+if(m.choice===side(arr[i]))correct++;
+}
+}
 
-let r=new FileReader();
+return{
+tested,correct,
+accuracy:tested?correct/tested:0
+};
+}
 
-r.onload=()=>{
+// FINAL TAKE TRADE / WAIT
 
-try{
+function getDecision(){
+const m=model(state.history);
+const bt=walkForward(state.history);
 
-let x=JSON.parse(r.result);
+const take=!!(
+m.choice&&
+m.samples>=20&&
+m.prob>=.56&&
+bt.tested>=30&&
+bt.accuracy>=.53
+);
 
-if(!cleanHistory(x.history))
-throw Error("Invalid history");
+return{...m,bt,take};
+}
+
+// ADD RESULT AND 5 LEVEL TRACKING
+
+function addResult(n){
+n=Number(n);
+
+if(!Number.isInteger(n)||n<0||n>9){
+return alert('0 થી 9 વચ્ચેનો number દાખલ કરો.');
+}
 
 snapshot();
 
-state={...state,...x,undo:state.undo};
+if(state.pending){
+const settled=side(n)===state.pending.choice?'WIN':'LOSS';
+const lev=state.pending.level;
 
-state.level=Math.min(5,Math.max(1,Number(state.level)||1));
+state.trades.push({
+outcome:settled,
+level:lev,
+number:n,
+prediction:state.pending.choice,
+time:Date.now()
+});
+
+if(settled==='WIN'){
+state.level=1;
+state.cycleLosses=0;
+}else{
+state.cycleLosses++;
+
+if(state.level>=5){
+state.failedCycles++;
+state.level=1;
+state.cycleLosses=0;
+}else{
+state.level++;
+}
+}
+}
+
+state.history.push(n);
+state.pending=null;
 
 render();
 save();
-
-alert("JSON import successful.");
-
-}catch(err){
-
-alert("Invalid JSON backup file.");
-
 }
 
-};
+function addFromInput(){
+const v=$('numberInput').value;
+if(v==='')return;
 
-r.readAsText(f);
-
-e.target.value="";
-
+addResult(v);
+$('numberInput').value='';
 }
 
 // MAIN RENDER
 
 function render(){
-
 const h=state.history;
-const trade=state.trades;
+const t=state.trades;
 
-$("total").textContent=h.length;
+const w=t.filter(x=>x.outcome==='WIN').length;
 
-$("levelStat").textContent=state.level+" / 5";
+$('total').textContent=h.length.toLocaleString();
+$('levelStat').textContent=state.level+' / 5';
+$('winRate').textContent=t.length?pct(w/t.length):'—';
+$('failed').textContent=state.failedCycles;
+$('currentLevel').textContent='LEVEL '+state.level;
+$('cycleLosses').textContent=state.cycleLosses;
+$('tradeCount').textContent=t.length;
+$('cycleStatus').textContent=state.cycleLosses?'In progress':'Ready';
 
-$("currentLevel").textContent="LEVEL "+state.level;
-
-$("cycleLosses").textContent=state.cycleLosses;
-
-const wins=trade.filter(t=>t.outcome==="WIN").length;
-const loss=trade.filter(t=>t.outcome==="LOSS").length;
-
-$("winRate").textContent=trade.length
-?pct(wins/trade.length):"—";
-
-$("failed").textContent=state.failedCycles;
-
-$("tradeCount").textContent=trade.length;
-
-$("cycleStatus").textContent=
-state.cycleLosses?"In progress":"Ready";
-
-// LEVEL DISPLAY
-
-$("levels").innerHTML=
-Array.from({length:5},(_,i)=>`
-
-<div class="lvl ${state.level===i+1?"active":""}">
-<b>LEVEL ${i+1}</b>
-<br>
-<small>${i} loss${i===1?"":"es"}</small>
+$('levels').innerHTML=Array.from({length:5},(_,i)=>`
+<div class="lvl ${state.level===i+1?'active':''}">
+<b>LEVEL ${i+1}</b><br>
+<small>${i} consecutive loss</small>
 </div>
+`).join('');
 
-`).join("");
+// AI DECISION
 
-// AI PREDICTION
+const p=getDecision();
 
-const p=prediction();
+$('signal').textContent=p.take?'TAKE TRADE':'WAIT';
+$('signal').style.color=p.take?'var(--green)':'var(--yellow)';
+$('prediction').textContent=p.take?p.choice:'WAIT';
+$('prediction').className='big '+(p.take?'green':'yellow');
+$('probability').textContent=p.choice?pct(p.prob):'—';
+$('samples').textContent=p.samples;
 
-$("signal").textContent=p.take?"TAKE TRADE":"WAIT";
+$('strength').textContent=p.take
+?'Thresholds passed'
+:p.samples?'Not validated':'Insufficient data';
 
-$("signal").className="pill "+(p.take?"green":"yellow");
+$('probBar').style.width=(p.prob*100)+'%';
 
-$("prediction").textContent=p.take?p.choice:"WAIT";
+$('reason').textContent=p.reason+
+(p.choice?` Walk-forward: ${p.bt.tested} tests, ${p.bt.tested?pct(p.bt.accuracy):'—'} accuracy.`:'');
 
-$("prediction").className=
-"big "+(p.take?(p.choice==="BIG"?"green":"blue"):"yellow");
-
-$("probability").textContent=p.choice?pct(p.prob):"—";
-
-$("strength").textContent=
-p.take?"Evidence threshold met":
-p.samples?"Weak / unverified":"Insufficient data";
-
-$("samples").textContent=p.samples;
-
-$("probBar").style.width=(p.prob*100)+"%";
-
-$("reason").textContent=
-p.reason+
-(p.choice?
-` Walk-forward TAKE accuracy: ${p.bt.taken?pct(p.bt.takeAccuracy):"not enough tests"} (${p.bt.taken} trades).`
-:"");
-
-// WAIT DOES NOT PROGRESS LEVEL
-
-state.pending=p.take
-?{choice:p.choice,level:state.level,take:true}
-:null;
+state.pending=p.take?{
+choice:p.choice,
+level:state.level
+}:null;
 
 // FREQUENCY
 
 const freq=Array(10).fill(0);
-
 h.forEach(n=>freq[n]++);
 
 const max=Math.max(1,...freq);
 
-$("frequency").innerHTML=freq.map((v,n)=>`
-
-<div class="row between" style="margin:7px 0">
-<span>${n} <small>(${side(n)})</small></span>
-<b>${v} · ${pct(h.length?v/h.length:0)}</b>
+$('frequency').innerHTML=freq.map((v,n)=>`
+<div class="freqrow">
+<b>${n}</b>
+<div class="bar"><span style="width:${100*v/max}%"></span></div>
+<span>${v} · ${pct(h.length?v/h.length:0)}</span>
 </div>
-
-<div class="bar">
-<span style="width:${v/max*100}%"></span>
-</div>
-
-`).join("");
+`).join('')||'<span class="muted">No data</span>';
 
 // TOP 5 NUMBERS
 
-const ranked=freq
-.map((v,n)=>({n,v,rate:h.length?v/h.length:0}))
-.sort((a,b)=>b.v-a.v)
-.slice(0,5);
-
-$("topNumbers").innerHTML=ranked.map((x,i)=>`
-
+$('topNumbers').innerHTML=freq
+.map((v,n)=>({v,n}))
+.sort((a,b)=>b.v-a.v||a.n-b.n)
+.slice(0,5)
+.map((x,i)=>`
 <div class="row between" style="padding:7px 0;border-bottom:1px solid var(--line)">
-<span><b>#${i+1} — ${x.n}</b> <small>${side(x.n)}</small></span>
-<b>${x.v} (${pct(x.rate)})</b>
+<span><b>#${i+1} · ${x.n}</b> <small>${side(x.n)}</small></span>
+<b>${x.v} (${pct(h.length?x.v/h.length:0)})</b>
 </div>
+`).join('')||'No data';
 
-`).join("")||"No data";
-
-// AUTO PATTERNS
+// DISCOVERED PATTERNS
 
 const pats=discoverPatterns(h);
 
-$("patterns").innerHTML=
-pats.slice(0,35).map(x=>`
-
+$('patterns').innerHTML=pats.map(x=>`
 <tr>
-<td>${x.type==="BS"?"B/S ":"Number "}${x.key}</td>
+<td>${x.type==='BS'?'B/S ':'Number '}${x.key}</td>
 <td>${x.big}</td>
 <td>${x.small}</td>
 <td>${x.total}</td>
-<td>${x.choice||"TIE"}</td>
+<td>${x.choice}</td>
 <td>${pct(x.rate)}</td>
 </tr>
-
-`).join("")||
-'<tr><td colspan="6">Not enough repeated patterns</td></tr>';
+`).join('')||'<tr><td colspan="6">Not enough repeated patterns</td></tr>';
 
 // LEVEL STATISTICS
 
-$("levelStats").innerHTML=
-Array.from({length:5},(_,i)=>{
+$('levelStats').innerHTML=Array.from({length:5},(_,i)=>{
+const a=t.filter(x=>Number(x.level)===i+1);
+const ww=a.filter(x=>x.outcome==='WIN').length;
 
-let a=trade.filter(t=>t.level===i+1);
-
-let w=a.filter(t=>t.outcome==="WIN").length;
-let l=a.filter(t=>t.outcome==="LOSS").length;
-
-return `
+return`
 <tr>
 <td>${i+1}</td>
-<td>${w}</td>
-<td>${l}</td>
-<td>${a.length?pct(w/a.length):"—"}</td>
+<td>${ww}</td>
+<td>${a.length-ww}</td>
+<td>${a.length?pct(ww/a.length):'—'}</td>
 </tr>
 `;
+}).join('');
 
-}).join("");
+// LAST 50
 
-// LAST 50 W/L
-
-$("last50").innerHTML=
-trade.slice(-50).map(t=>`
-
-<span class="chip ${t.outcome==="WIN"?"b":"s"}"
-title="Level ${t.level}">
-${t.outcome==="WIN"?"W":"L"}
+$('last50').innerHTML=t.slice(-50).map(x=>`
+<span class="chip ${x.outcome==='WIN'?'win':'loss'}" title="Level ${x.level}">
+${x.outcome==='WIN'?'W':'L'}
 </span>
-
-`).join("")||
-'<span class="muted">No settled trades</span>';
+`).join('')||'<span class="muted">No new 5-Level trades yet</span>';
 
 // BACKTEST
 
-$("backtestScore").textContent=
-p.bt.tested?pct(p.bt.accuracy):"—";
+$('backtestScore').textContent=p.bt.tested?pct(p.bt.accuracy):'—';
 
-$("backtestInfo").textContent=
-`Tested predictions: ${p.bt.tested} · Correct: ${p.bt.correct} · TAKE trades: ${p.bt.taken} · TAKE correct: ${p.bt.takenCorrect}. Backtest માં દરેક point પર તે સમય સુધીનો data જ વપરાય છે.`;
+$('backtestInfo').textContent=
+`Out-of-sample predictions tested: ${p.bt.tested} · Correct: ${p.bt.correct}. Test window: latest 60 results; each prediction uses only earlier history.`;
 
-// HISTORY TABLE
+// OLD RECORDS
 
-$("historyTable").innerHTML=
-h.slice(-100).reverse().map((n,i)=>{
+const legacy=state.legacyPredictionRecords;
 
-let idx=h.length-i;
+const lw=legacy.filter(x=>
+x.win===true||x.win==='true'||x.win===1
+).length;
 
-return `
+$('legacyCount').textContent=legacy.length.toLocaleString();
+$('legacyRate').textContent=legacy.length?pct(lw/legacy.length):'—';
+
+// RECENT HISTORY
+
+$('historyTable').innerHTML=h.slice(-100).map((n,i)=>{
+const ix=h.length-i;
+return`
 <tr>
-<td>${idx}</td>
+<td>${ix}</td>
 <td>${n}</td>
 <td>${side(n)}</td>
 <td>—</td>
-<td>—</td>
 </tr>
 `;
-
-}).join("")||
-'<tr><td colspan="5">No results added</td></tr>';
-
+}).reverse().join('')||'<tr><td colspan="4">No results</td></tr>';
 }
 
 // NUMBER BUTTONS
 
 for(let i=0;i<10;i++){
-
-let b=document.createElement("button");
-
+const b=document.createElement('button');
 b.textContent=i;
-
 b.onclick=()=>addResult(i);
-
-$("numkeys").appendChild(b);
-
+$('numkeys').appendChild(b);
 }
 
-// ENTER KEY
-
-$("numberInput").addEventListener("keydown",e=>{
-
-if(e.key==="Enter")addFromInput();
-
+$('numberInput').addEventListener('keydown',e=>{
+if(e.key==='Enter')addFromInput();
 });
 
-// START
+// LOAD SAVED DATA
 
-load();
+try{
+const saved=JSON.parse(localStorage.getItem(STORE)||'null');
+
+if(saved&&validNums(saved.history)){
+state={...state,...saved,undo:[]};
+}
+}catch(e){}
+
 render();
-
 </script>
 </body>
 </html>
