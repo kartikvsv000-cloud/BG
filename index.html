@@ -364,6 +364,45 @@ const nums=p.ranked.slice(0,2).map(x=>x.n);
 return{bs,nums,big:p.big,small:p.small};
 }
 
+function importPreviousData(replace=false){
+  const raw=$("importData").value.trim();
+
+  if(!raw){
+    $("importStatus").textContent="Please enter previous data.";
+    return;
+  }
+
+  const tokens=raw.split(/[\s,;]+/).filter(Boolean);
+
+  const numbers=tokens.map(Number);
+
+  if(numbers.some(n=>!Number.isInteger(n)||n<0||n>9)){
+    $("importStatus").textContent=
+      "Invalid data! Only numbers 0 to 9 are allowed.";
+    return;
+  }
+
+  if(replace && !confirm("Replace all existing data?"))return;
+
+  if(replace){
+    data=numbers;
+    predictionRecords=[];
+  }else{
+    data=data.concat(numbers);
+  }
+
+  save();
+  render();
+
+  $("importStatus").textContent=
+    numbers.length+" results imported successfully.";
+
+  $("importData").value="";
+}
+
+$("appendData").onclick=()=>importPreviousData(false);
+$("replaceData").onclick=()=>importPreviousData(true);
+  
 function addResult(n){
 const snap=createPredictionSnapshot();
 if(snap){
