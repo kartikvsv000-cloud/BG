@@ -1,657 +1,551 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Number AI Analyzer</title>
+<title>Number Probability Analyzer V5 — Improved Logic</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#edf3ff;font-family:Arial,sans-serif}
-main{max-width:1100px;margin:auto;padding:14px}
-h1{font-size:24px;margin:8px 0}
-h2{font-size:18px;margin:0 0 14px}
-p{color:#aab8d0;line-height:1.5}
-.panel,.stat{background:#141f35;border:1px solid #293a58;border-radius:16px;padding:16px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat small{color:#aab8d0}
-.stat strong{display:block;font-size:27px;margin-top:8px}
-.row{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:9px 0}
-.big{font-size:36px;font-weight:900;margin:14px 0}
-.green{color:#35d69a}.yellow{color:#ffd166}.red{color:#ff687a}
-button,.filebtn{background:#203451;color:white;border:1px solid #354d70;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer}
-.primary{background:#1765c1}
-.danger{background:#702b3c}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.level{background:#20304b;border:1px solid #344765;padding:12px 3px;text-align:center;border-radius:9px}
-.active{border:2px solid #ffd166}
-.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.numbers button{font-size:19px;padding:17px 5px}
-input{background:#0c1629;color:white;border:1px solid #344765;border-radius:9px;padding:13px;width:130px;font-size:17px}
-.bar{height:9px;background:#293a58;border-radius:10px;overflow:hidden;margin:8px 0}
-.bar span{height:100%;display:block;background:#54a6ff}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:10px 6px;border-bottom:1px solid #293a58;text-align:left}
-th{color:#aab8d0}
-.scroll{overflow:auto;max-height:350px}
-.chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{padding:7px 9px;border-radius:7px;background:#75402d}
-.win{background:#176247}
-.notice{background:#302c20;color:#f5dfa2;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}
-@media(max-width:700px){
-.grid{grid-template-columns:repeat(2,1fr)}
-.two{grid-template-columns:1fr}
-}
+body{margin:0;background:#0b0d10;color:#f5f7fa;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:920px;margin:auto;padding:14px}
+.title{font-size:25px;font-weight:800}
+.sub{color:#9aa3ad;font-size:13px;margin:4px 0 14px}
+.card{background:#171a1f;border:1px solid #30353d;border-radius:16px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:#1d2128;border:1px solid #343a43;border-radius:13px;padding:13px}
+.label{font-size:11px;color:#9aa3ad;letter-spacing:.4px;text-transform:uppercase}
+.value{font-size:25px;font-weight:800;margin-top:4px}
+.buttons{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.btn,.action{border:1px solid #363c45;border-radius:12px;background:#22262c;color:#fff;font-weight:800}
+.btn{min-height:52px;font-size:20px}
+.actions{display:flex;gap:8px;margin-top:9px}
+.action{flex:1;padding:11px}
+.tabs{display:flex;gap:6px;overflow:auto;margin:8px 0 12px}
+.tab{white-space:nowrap;padding:10px 13px;border-radius:11px;border:1px solid #363c45;background:#181c21;color:#bfc5cc;font-weight:700}
+.tab.active{background:#303640;color:#fff}
+.hide{display:none}
+.note{font-size:13px;color:#aeb5bd;line-height:1.5}
+.pred{font-size:30px;font-weight:900}
+.badge{display:inline-block;padding:5px 8px;border-radius:8px;background:#252a31;margin:2px;font-size:12px}
+.good{color:#4bd184}
+.bad{color:#ff6868}
+.num{display:inline-grid;place-items:center;width:45px;height:45px;border-radius:50%;background:#252a31;border:1px solid #464d58;font-weight:900;font-size:20px;margin:3px}
+.history{display:flex;flex-wrap:wrap;gap:5px}
+.pill{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid #3a4048;font-weight:800}
+.sectionTitle{font-weight:800;margin-bottom:10px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<main>
+<div class="wrap">
+<div class="title">Number Probability Analyzer V5</div>
+<div class="sub">Multi-signal statistical analyzer • Last 20 / 50 / 100 / 200</div>
 
-<h1>🎯 Number AI Analyzer</h1>
-<p>5-Level Cycle · Automatic Pattern Discovery · Prediction Dashboard</p>
-
-<div class="actions">
-<button onclick="exportJSON()">Export JSON</button>
-<label class="filebtn">Import JSON
-<input type="file" id="file" accept=".json" hidden onchange="importJSON(event)">
-</label>
-<button onclick="undo()">Undo</button>
+<div class="tabs">
+<button class="tab active" data-tab="dash">Dashboard</button>
+<button class="tab" data-tab="patterns">Patterns</button>
+<button class="tab" data-tab="streaks">Streaks</button>
+<button class="tab" data-tab="history">History</button>
 </div>
 
+<section id="dash">
 <div class="grid">
-<div class="stat"><small>TOTAL RESULTS</small><strong id="total">0</strong></div>
-<div class="stat"><small>CURRENT LEVEL</small><strong id="level">1 / 5</strong></div>
-<div class="stat"><small>TRADE WIN RATE</small><strong id="winrate">—</strong></div>
-<div class="stat"><small>FAILED CYCLES</small><strong id="failed">0</strong></div>
+<div class="stat"><div class="label">Total Data</div><div id="total" class="value">0</div></div>
+<div class="stat"><div class="label">Latest</div><div id="latest" class="value">—</div></div>
+<div class="stat"><div class="label">Current Type</div><div id="curType" class="value">—</div></div>
+<div class="stat"><div class="label">Current Win/Loss</div><div id="curWL" class="value">—</div></div>
 </div>
 
-<div class="two">
-<section class="panel">
-<h2>🤖 AI Final Prediction</h2>
-<div class="row"><span>BIG / SMALL</span><b id="signal">PREDICTION</b></div>
-<div class="big green" id="prediction">SMALL</div>
-<div class="row"><span>BIG Probability</span><b id="bigp">50%</b></div>
-<div class="bar"><span id="bigbar" style="width:50%"></span></div>
-<div class="row"><span>SMALL Probability</span><b id="smallp">50%</b></div>
-<div class="bar"><span id="smallbar" style="width:50%"></span></div>
-<div class="row"><span>Matched Samples</span><b id="samples">0</b></div>
-<div class="row"><span>Confidence</span><b id="confidence">Low</b></div>
-<p id="reason">Prediction will update after results are added.</p>
-<div class="notice">Prediction દરેક વખતે બતાવવામાં આવશે. Historical probability future result ની guarantee નથી.</div>
-</section>
-
-<section class="panel">
-<h2>📥 Add New Result (0–9)</h2>
-<div class="row">
-<input type="number" min="0" max="9" id="input" placeholder="Enter 0–9">
-<button class="primary" onclick="addInput()">Add Result</button>
+<div class="card">
+<div class="sectionTitle">ENTER RESULT</div>
+<div class="buttons" id="buttons"></div>
+<div class="actions">
+<button class="action" id="undo">Undo</button>
+<button class="action" id="clear">Clear All</button>
 </div>
-<div class="numbers" id="buttons"></div>
-<p>0–4 = SMALL · 5–9 = BIG</p>
-<div class="row">Current Level <b id="currentLevel">LEVEL 1</b></div>
-<div class="row">Cycle Losses <b id="losses">0</b></div>
-</section>
 </div>
 
-<section class="panel">
-<h2>📊 5-Level Win/Loss Cycle</h2>
-<div class="levels" id="levels"></div>
-<p>WIN → Level 1 reset · LOSS → Next Level · Level 5 LOSS → Failed Cycle અને નવી Cycle Level 1 થી શરૂ.</p>
-</section>
-
-<div class="two">
-<section class="panel">
-<h2>🔢 Top 5 Likely Numbers</h2>
-<div id="top"></div>
-<p>Ranking historical frequency અને recent frequency પર આધારિત છે.</p>
-</section>
-<section class="panel">
-<h2>📈 Number Frequency</h2>
-<div id="frequency"></div>
-</section>
+<div class="card">
+<div class="sectionTitle">STATISTICAL ESTIMATE</div>
+<div class="grid">
+<div class="stat"><div class="label">Big / Small</div><div id="finalBS" class="pred">—</div><div id="strength" class="badge">NO DATA</div></div>
+<div class="stat"><div class="label">Estimated Big Rate</div><div id="bigProb" class="value">—</div></div>
+<div class="stat"><div class="label">Estimated Small Rate</div><div id="smallProb" class="value">—</div></div>
+<div class="stat"><div class="label">Sample</div><div id="sample" class="value">—</div></div>
+</div>
 </div>
 
-<div class="two">
-<section class="panel">
-<h2>🧠 Automatic Pattern Discovery</h2>
-<div class="scroll">
-<table>
-<thead><tr><th>Pattern</th><th>BIG</th><th>SMALL</th><th>Samples</th><th>Prediction</th></tr></thead>
-<tbody id="patterns"></tbody>
-</table>
+<div class="card">
+<div class="sectionTitle">TOP NUMBER SIGNALS — MAX 2</div>
+<div id="topNumbers">—</div>
+<div id="numberReason" class="note"></div>
+</div>
+
+<div class="card">
+<div class="sectionTitle">WINDOW COMPARISON</div>
+<div id="windows" class="note">Need data.</div>
 </div>
 </section>
 
-<section class="panel">
-<h2>🎯 Level-wise Statistics</h2>
-<div class="scroll">
-<table>
-<thead><tr><th>Level</th><th>Win</th><th>Loss</th><th>Rate</th></tr></thead>
-<tbody id="levelstats"></tbody>
-</table>
-</div>
-<h2 style="margin-top:20px">Last 50 Performance</h2>
-<div class="chips" id="last50"></div>
-</section>
-</div>
-
-<div class="two">
-<section class="panel">
-<h2>🧪 Walk Forward Testing</h2>
-<div class="row"><span>Tested Samples</span><b id="tested">0</b></div>
-<div class="row"><span>Accuracy</span><b id="accuracy">—</b></div>
-<p>Historical out-of-sample performance.</p>
-</section>
-<section class="panel">
-<h2>📚 Old Prediction Records</h2>
-<div class="row"><span>Legacy Records</span><b id="legacy">0</b></div>
-<p>Old records are preserved separately.</p>
-</section>
-</div>
-
-<section class="panel">
-<div class="row">
-<h2>📜 Recent History</h2>
-<button class="danger" onclick="clearAll()">Clear All</button>
-</div>
-<div class="scroll">
-<table>
-<thead><tr><th>#</th><th>Number</th><th>Side</th></tr></thead>
-<tbody id="history"></tbody>
-</table>
-</div>
+<section id="patterns" class="hide">
+<div class="card"><div class="sectionTitle">1-STEP → NEXT</div><div id="oneStep" class="note">Need more data.</div></div>
+<div class="card"><div class="sectionTitle">2-NUMBER SEQUENCE → NEXT</div><div id="twoStep" class="note">Need more data.</div></div>
+<div class="card"><div class="sectionTitle">3-NUMBER SEQUENCE → NEXT</div><div id="threeStep" class="note">Need more data.</div></div>
+<div class="card"><div class="sectionTitle">SKIP PATTERNS</div><div id="skip" class="note">Need more data.</div></div>
+<div class="card"><div class="sectionTitle">BIG / SMALL SEQUENCES</div><div id="bsPatterns" class="note">Need more data.</div></div>
+<div class="card"><div class="sectionTitle">GAP / RECURRENCE</div><div id="gap" class="note">Need more data.</div></div>
+<div class="card"><div class="sectionTitle">HOT / COLD</div><div id="hotcold" class="note">Need more data.</div></div>
+<div class="card"><div class="sectionTitle">SUPPORTING SIGNALS</div><div id="signals" class="note">Need more data.</div></div>
 </section>
 
-<p>Statistical tool only. Random outcomes cannot be reliably predicted from past frequency alone. Do not increase stake to recover losses.</p>
-</main>
+<section id="streaks" class="hide">
+<div class="card"><div class="sectionTitle">CURRENT PREDICTION STREAK</div><div id="currentWL" class="pred">—</div><div id="wlDetail" class="note"></div></div>
+<div class="card"><div class="sectionTitle">LAST 100 — MAX WIN / LOSS</div><div id="streak100" class="note">No data.</div></div>
+<div class="card"><div class="sectionTitle">LAST 200 — MAX WIN / LOSS</div><div id="streak200" class="note">No data.</div></div>
+<div class="card"><div class="sectionTitle">BACKTESTING</div><div id="backtest" class="note">Need more data.</div></div>
+</section>
+
+<section id="history" class="hide">
+<div class="card"><div class="sectionTitle">LAST 100 RESULTS</div><div id="historyList" class="history"></div></div>
+<div class="card"><div class="sectionTitle">FULL SEQUENCE</div><div id="fullHistory" class="note">No results.</div></div>
+</section>
+
+<div class="card">
+<div class="sectionTitle">IMPORTANT</div>
+<div class="note">Statistical estimate only. Random outcomes can break historical patterns. More patterns do not guarantee higher future accuracy; backtesting is used to reduce overfitting.</div>
+</div>
+</div>
 
 <script>
-const $=id=>document.getElementById(id);
-const KEY="number_ai_analyzer_v3";
-
-let S={
-history:[],
-trades:[],
-legacy:[],
-level:1,
-losses:0,
-failed:0,
-pending:null,
-undo:[]
-};
-
-const side=n=>n>=5?"BIG":"SMALL";
-const percent=n=>(n*100).toFixed(1)+"%";
-
-function valid(a){
-return Array.isArray(a)&&a.every(x=>
-Number.isInteger(Number(x))&&Number(x)>=0&&Number(x)<=9);
+(()=>{
+function readStoredArray(key){
+try{
+const value=JSON.parse(localStorage.getItem(key)||"[]");
+return Array.isArray(value)?value:[];
+}catch(e){return [];}
 }
+
+let data=readStoredArray("numberAnalyzerV5").filter(n=>Number.isInteger(n)&&n>=0&&n<=9);
+let predictionRecords=readStoredArray("numberAnalyzerV5Predictions").filter(r=>
+r&&typeof r==="object"&&Number.isInteger(r.actual)&&r.actual>=0&&r.actual<=9&&Array.isArray(r.nums));
+
+const $=id=>document.getElementById(id);
+const isBig=n=>n>=5;
+const type=n=>isBig(n)?"BIG":"SMALL";
+const pct=(a,b)=>b?100*a/b:0;
 
 function save(){
-try{
-localStorage.setItem(KEY,JSON.stringify({...S,undo:[]}));
-}catch(e){alert("Storage full. Export JSON backup.");}
+localStorage.setItem("numberAnalyzerV5",JSON.stringify(data));
+localStorage.setItem("numberAnalyzerV5Predictions",JSON.stringify(predictionRecords));
 }
 
-function snapshot(){
-S.undo.push(JSON.stringify({...S,undo:[]}));
-if(S.undo.length>20)S.undo.shift();
-}
-
-function undo(){
-if(!S.undo.length)return alert("Nothing to undo");
-const u=JSON.parse(S.undo.pop());
-S={...u,undo:S.undo};
-render();save();
-}
-
-// JSON IMPORT: OLD AND NEW FORMATS
-
-function extract(obj){
-if(Array.isArray(obj)&&valid(obj))return obj.map(Number);
-
-const keys=[
-"history","numberAnalyzerData","results",
-"numbers","data","historyData"
-];
-
-for(const k of keys){
-let a=obj?.[k];
-
-if(valid(a))return a.map(Number);
-
-if(a&&typeof a==="object"){
-for(const sub of ["history","results","numbers","data"]){
-if(valid(a[sub]))return a[sub].map(Number);
-}
-}
-
-if(Array.isArray(a)&&a.length&&a.every(x=>typeof x==="object")){
-const values=a.map(x=>
-x.actualNumber??x.number??x.result??x.value
-);
-if(valid(values))return values.map(Number);
-}
-}
-throw Error("No valid 0–9 history found in JSON");
-}
-
-function importJSON(e){
-const f=e.target.files[0];
-if(!f)return;
-
-const reader=new FileReader();
-
-reader.onload=()=>{
-try{
-const obj=JSON.parse(reader.result);
-const h=extract(obj);
-
-snapshot();
-
-S.history=h;
-
-S.legacy=
-obj.predictionRecords||
-obj.legacyPredictionRecords||
-[];
-
-if(!Array.isArray(S.legacy))S.legacy=[];
-
-S.trades=Array.isArray(obj.trades)?obj.trades:[];
-S.level=Math.max(1,Math.min(5,Number(obj.level)||1));
-S.losses=Number(obj.losses??obj.cycleLosses)||0;
-S.failed=Number(obj.failed??obj.failedCycles)||0;
-S.pending=null;
-
-render();save();
-
-alert("Import successful: "+h.length+" Results");
-}catch(err){
-alert("Import Error: "+err.message);
-}
-e.target.value="";
-};
-
-reader.readAsText(f);
-}
-
-// JSON EXPORT
-
-function exportJSON(){
-const data={
-format:"Number AI Analyzer",
-version:3,
-history:S.history,
-numberAnalyzerData:S.history,
-predictionRecords:S.legacy,
-legacyPredictionRecords:S.legacy,
-trades:S.trades,
-level:S.level,
-losses:S.losses,
-failed:S.failed
-};
-
-const blob=new Blob([JSON.stringify(data)],{type:"application/json"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download="number-ai-backup.json";
-a.click();
-URL.revokeObjectURL(url);
-}
-
-// PATTERN MATCHING
-
-function matches(arr,type,k){
-if(arr.length<=k)return null;
-
-const key=type==="BS"
-?arr.slice(-k).map(n=>side(n)==="BIG"?"B":"S").join("")
-:arr.slice(-k).join("");
-
-let big=0,small=0,total=0;
-let nums=Array(10).fill(0);
-
-for(let i=k;i<arr.length;i++){
-const prev=type==="BS"
-?arr.slice(i-k,i).map(n=>side(n)==="BIG"?"B":"S").join("")
-:arr.slice(i-k,i).join("");
-
-if(prev===key){
-if(side(arr[i])==="BIG")big++;
-else small++;
-nums[arr[i]]++;
-total++;
-}
-}
-
-return total?{key,type,big,small,total,nums}:null;
-}
-
-function discover(arr){
-let map=new Map();
-
-function add(key,type,n){
-let id=type+key;
-if(!map.has(id))map.set(id,{key,type,big:0,small:0,total:0});
-let p=map.get(id);
-side(n)==="BIG"?p.big++:p.small++;
-p.total++;
-}
-
-for(let k=1;k<=5;k++){
-for(let i=0;i+k<arr.length;i++){
-add(arr.slice(i,i+k).join(""),"NUMBER",arr[i+k]);
-}
-}
-
-let bs=arr.map(n=>side(n)==="BIG"?"B":"S");
-
-for(let k=2;k<=8;k++){
-for(let i=0;i+k<bs.length;i++){
-add(bs.slice(i,i+k).join(""),"BS",arr[i+k]);
-}
-}
-
-return [...map.values()]
-.filter(p=>p.total>=2)
-.sort((a,b)=>b.total-a.total)
-.slice(0,40);
-}
-
-// PREDICTION ENGINE
-// Always returns BIG or SMALL. No WAIT.
-
-function predict(arr){
-if(!arr.length){
-return {choice:"SMALL",big:.5,small:.5,samples:0,reason:"Default prediction. Add historical results."};
-}
-
-const recent=arr.slice(-100);
-let big=0,small=0;
-
-arr.forEach(n=>side(n)==="BIG"?big++:small++);
-
-// Overall frequency with smoothing
-let score=0;
-let total=0;
-
-score+=(big+1)/(arr.length+2)*0.35;
-total+=0.35;
-
-// Recent frequency
-let rb=recent.filter(n=>side(n)==="BIG").length;
-score+=(rb+1)/(recent.length+2)*0.25;
-total+=0.25;
-
-// Matching sequence evidence
-let evidence=0;
-let patternSamples=0;
-let best=null;
-
-for(let k=1;k<=5;k++){
-let p=matches(arr,"NUMBER",k);
-if(p&&p.total>=2){
-let rate=(p.big+1)/(p.total+2);
-let weight=Math.min(p.total/(p.total+8),.8)*0.20;
-score+=rate*weight;
-total+=weight;
-evidence+=weight;
-patternSamples=Math.max(patternSamples,p.total);
-if(!best||p.total>best.total)best={...p,weight};
-}
-}
-
-for(let k=2;k<=8;k++){
-let p=matches(arr,"BS",k);
-if(p&&p.total>=2){
-let rate=(p.big+1)/(p.total+2);
-let weight=Math.min(p.total/(p.total+8),.8)*0.20;
-score+=rate*weight;
-total+=weight;
-evidence+=weight;
-patternSamples=Math.max(patternSamples,p.total);
-if(!best||p.total>best.total)best={...p,weight};
-}
-}
-
-let bp=score/total;
-
-// Keep probabilities between 5% and 95%
-bp=Math.max(.05,Math.min(.95,bp));
-let sp=1-bp;
-
-return{
-choice:bp>=.5?"BIG":"SMALL",
-big:bp,
-small:sp,
-samples:patternSamples,
-best,
-reason:best
-?`Best matching pattern: ${best.type} ${best.key}. Historical matches: ${best.total}.`
-:"Prediction based on overall and recent historical frequency."
-};
-}
-
-// WALK FORWARD TEST
-
-function backtest(arr){
-let tested=0,correct=0;
-let start=Math.max(20,arr.length-60);
-
-for(let i=start;i<arr.length;i++){
-let p=predict(arr.slice(0,i));
-if(p.samples>0){
-tested++;
-if(p.choice===side(arr[i]))correct++;
-}
-}
-
-return {tested,correct,accuracy:tested?correct/tested:0};
-}
-
-// ADD RESULT
-
-function add(n){
-n=Number(n);
-if(!Number.isInteger(n)||n<0||n>9)return;
-
-snapshot();
-
-if(S.pending){
-let outcome=side(n)===S.pending.choice?"WIN":"LOSS";
-let lev=S.pending.level;
-
-S.trades.push({
-outcome,
-level:lev,
-prediction:S.pending.choice,
-actual:n,
-date:Date.now()
-});
-
-if(outcome==="WIN"){
-S.level=1;
-S.losses=0;
-}else{
-S.losses++;
-if(S.level===5){
-S.failed++;
-S.level=1;
-S.losses=0;
-}else{
-S.level++;
-}
-}
-}
-
-S.history.push(n);
-S.pending=null;
-
-render();save();
-}
-
-function addInput(){
-let v=$("input").value;
-if(v==="")return;
-add(v);
-$("input").value="";
-}
-
-// RENDER DASHBOARD
-
-function render(){
-let h=S.history;
-let trades=S.trades;
-
-let p=predict(h);
-let bt=backtest(h);
-
-$("total").textContent=h.length.toLocaleString();
-$("level").textContent=S.level+" / 5";
-$("currentLevel").textContent="LEVEL "+S.level;
-$("losses").textContent=S.losses;
-$("failed").textContent=S.failed;
-
-let wins=trades.filter(t=>t.outcome==="WIN").length;
-$("winrate").textContent=trades.length?percent(wins/trades.length):"—";
-
-// ALWAYS SHOW PREDICTION
-
-$("signal").textContent="ACTIVE PREDICTION";
-$("prediction").textContent=p.choice;
-$("prediction").className="big "+(p.choice==="BIG"?"green":"yellow");
-
-$("bigp").textContent=percent(p.big);
-$("smallp").textContent=percent(p.small);
-$("bigbar").style.width=percent(p.big);
-$("smallbar").style.width=percent(p.small);
-$("samples").textContent=p.samples;
-$("confidence").textContent=
-p.samples>=20?"Higher sample evidence":
-p.samples>=8?"Moderate sample evidence":"Low sample evidence";
-
-$("reason").textContent=p.reason;
-
-S.pending={choice:p.choice,level:S.level};
-
-// LEVELS
-
-$("levels").innerHTML=Array.from({length:5},(_,i)=>`
-<div class="level ${S.level===i+1?"active":""}">
-<b>LEVEL ${i+1}</b><br><small>${i} Loss</small>
-</div>`).join("");
-
-// FREQUENCY
-
-let freq=Array(10).fill(0);
-h.forEach(n=>freq[n]++);
-let max=Math.max(1,...freq);
-
-$("frequency").innerHTML=freq.map((v,n)=>`
-<div class="row">
-<b>${n}</b>
-<div class="bar" style="flex:1"><span style="width:${100*v/max}%"></span></div>
-<b>${v}</b>
-</div>`).join("");
-
-// TOP 5 NUMBERS
-
-let recent=h.slice(-50);
-let top=freq.map((v,n)=>{
-let r=recent.filter(x=>x===n).length;
-return {n,v,score:v*.5+r*.5};
-}).sort((a,b)=>b.score-a.score);
-
-$("top").innerHTML=top.slice(0,5).map((x,i)=>`
-<div class="row">
-<span>#${i+1} &nbsp; <b>${x.n}</b> (${side(x.n)})</span>
-<b>${x.v} total</b>
-</div>`).join("");
-
-// PATTERNS
-
-$("patterns").innerHTML=discover(h).map(p=>`
-<tr>
-<td>${p.type==="BS"?"B/S ":"Number "}${p.key}</td>
-<td>${p.big}</td>
-<td>${p.small}</td>
-<td>${p.total}</td>
-<td>${p.big===p.small?"TIE":p.big>p.small?"BIG":"SMALL"}</td>
-</tr>`).join("")||"<tr><td colspan='5'>No patterns</td></tr>";
-
-// LEVEL STATISTICS
-
-$("levelstats").innerHTML=Array.from({length:5},(_,i)=>{
-let a=trades.filter(t=>Number(t.level)===i+1);
-let w=a.filter(t=>t.outcome==="WIN").length;
-return `<tr><td>${i+1}</td><td>${w}</td><td>${a.length-w}</td><td>${a.length?percent(w/a.length):"—"}</td></tr>`;
-}).join("");
-
-// LAST 50
-
-$("last50").innerHTML=trades.slice(-50).map(t=>
-`<span class="chip ${t.outcome==="WIN"?"win":""}">${t.outcome==="WIN"?"W":"L"}</span>`
-).join("")||"No trades yet";
-
-// BACKTEST
-
-$("tested").textContent=bt.tested;
-$("accuracy").textContent=bt.tested?percent(bt.accuracy):"—";
-
-// LEGACY
-
-$("legacy").textContent=S.legacy.length;
-
-// HISTORY
-
-$("history").innerHTML=h.slice(-100).map((n,i)=>`
-<tr><td>${h.length-i}</td><td>${n}</td><td>${side(n)}</td></tr>
-`).reverse().join("");
-}
-
-// NUMBER BUTTONS
-
-for(let i=0;i<10;i++){
-let b=document.createElement("button");
-b.textContent=i;
-b.onclick=()=>add(i);
+for(let n=0;n<10;n++){
+const b=document.createElement("button");
+b.className="btn";
+b.type="button";
+b.textContent=n;
+b.onclick=()=>addResult(n);
 $("buttons").appendChild(b);
 }
 
-$("input").addEventListener("keydown",e=>{
-if(e.key==="Enter")addInput();
+$("undo").onclick=()=>{
+if(data.length){
+data.pop();
+if(predictionRecords.length)predictionRecords.pop();
+save();
+render();
+}
+};
+
+$("clear").onclick=()=>{
+if(confirm("Clear all results and prediction history?")){
+data=[];
+predictionRecords=[];
+save();
+render();
+}
+};
+
+document.querySelectorAll(".tab").forEach(btn=>{
+btn.onclick=()=>{
+document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+btn.classList.add("active");
+["dash","patterns","streaks","history"].forEach(id=>
+$(id).classList.toggle("hide",id!==btn.dataset.tab));
+};
 });
 
-// CLEAR
-
-function clearAll(){
-if(!confirm("Delete all history and statistics? Export backup first."))return;
-snapshot();
-S.history=[];
-S.trades=[];
-S.legacy=[];
-S.level=1;
-S.losses=0;
-S.failed=0;
-S.pending=null;
-render();save();
+function counts(arr){
+let big=arr.filter(isBig).length;
+return{
+big,small:arr.length-big,total:arr.length,
+bigPct:pct(big,arr.length),
+smallPct:pct(arr.length-big,arr.length)
+};
 }
 
-// LOAD DATA
-
-try{
-let saved=JSON.parse(localStorage.getItem(KEY)||"null");
-if(saved&&valid(saved.history)){
-S={...S,...saved,undo:[]};
+function conditionalNext(arr,h){
+if(arr.length<=h)return[];
+const map={};
+for(let i=h;i<arr.length;i++){
+const key=arr.slice(i-h,i).join(",");
+if(!map[key])map[key]=Array(10).fill(0);
+map[key][arr[i]]++;
 }
-}catch(e){}
+const key=arr.slice(-h).join(",");
+if(!map[key])return[];
+return map[key].map((v,n)=>({n,v})).filter(x=>x.v).sort((a,b)=>b.v-a.v);
+}
+
+function skipNext(arr,gap){
+if(arr.length<=gap)return[];
+const map={};
+for(let i=gap;i<arr.length;i++){
+const key=String(arr[i-gap]);
+if(!map[key])map[key]=Array(10).fill(0);
+map[key][arr[i]]++;
+}
+const key=String(arr[arr.length-1-gap]);
+if(!map[key])return[];
+return map[key].map((v,n)=>({n,v})).filter(x=>x.v).sort((a,b)=>b.v-a.v);
+}
+
+function transition(arr,last){
+const c=Array(10).fill(0);
+for(let i=0;i<arr.length-1;i++){
+if(arr[i]===last)c[arr[i+1]]++;
+}
+return c.map((v,n)=>({n,v})).filter(x=>x.v).sort((a,b)=>b.v-a.v);
+}
+
+function gapStats(arr){
+const out=[];
+for(let n=0;n<10;n++){
+const pos=[];
+for(let i=0;i<arr.length;i++)if(arr[i]===n)pos.push(i);
+if(pos.length>=2){
+const gaps=[];
+for(let i=1;i<pos.length;i++)gaps.push(pos[i]-pos[i-1]);
+out.push({
+n,count:pos.length,
+avg:gaps.reduce((a,b)=>a+b,0)/gaps.length,
+since:arr.length-1-pos[pos.length-1]
+});
+}
+}
+return out;
+}
+
+function bsTransition(arr){
+const m={};
+for(let i=0;i<arr.length-1;i++){
+const a=type(arr[i]),b=type(arr[i+1]);
+if(!m[a])m[a]={BIG:0,SMALL:0};
+m[a][b]++;
+}
+return m;
+}
+
+function strength(diff,sample=0){
+if(sample<30)return "LOW SAMPLE";
+if(diff>=25)return "STRONG MODEL EDGE";
+if(diff>=14)return "MODERATE MODEL EDGE";
+if(diff>=6)return "WEAK MODEL EDGE";
+return "NO CLEAR EDGE";
+}
+
+function calculatePrediction(hist=data.slice(-200)){
+if(!hist.length)return null;
+hist=hist.slice(-200);
+
+const windows=[20,50,100,200];
+const weights=[0.40,0.30,0.20,0.10];
+const prior=2;
+const base=Array(10).fill(0);
+
+windows.forEach((w,i)=>{
+const part=hist.slice(-w);
+const c=Array(10).fill(0);
+part.forEach(n=>c[n]++);
+const denominator=part.length+10*prior;
+c.forEach((v,n)=>base[n]+=weights[i]*(v+prior)/denominator);
+});
+
+const totalBase=base.reduce((a,b)=>a+b,0);
+const baseProb=base.map(v=>v/totalBase);
+
+function conditionalModel(order){
+const counts=Array(10).fill(0);
+const key=hist.slice(-order).join(",");
+let support=0;
+if(hist.length>order){
+for(let i=order;i<hist.length;i++){
+if(hist.slice(i-order,i).join(",")===key){
+counts[hist[i]]++;
+support++;
+}
+}
+}
+return{counts,support};
+}
+
+function skipModel(gap){
+const counts=Array(10).fill(0);
+let support=0;
+if(hist.length>gap){
+const key=hist[hist.length-1-gap];
+for(let i=gap;i<hist.length;i++){
+if(hist[i-gap]===key){
+counts[hist[i]]++;
+support++;
+}
+}
+}
+return{counts,support};
+}
+
+const models=[
+{data:conditionalModel(1),weight:.18,prior:8,min:2},
+{data:conditionalModel(2),weight:.22,prior:10,min:2},
+{data:conditionalModel(3),weight:.12,prior:14,min:2},
+{data:skipModel(1),weight:.10,prior:10,min:3},
+{data:skipModel(2),weight:.07,prior:12,min:3}
+];
+
+const logScores=baseProb.map(v=>Math.log(Math.max(v,1e-9)));
+
+models.forEach(({data:m,weight,prior,min})=>{
+if(m.support<min)return;
+const reliability=Math.min(.75,m.support/(m.support+prior));
+const denominator=m.support+1.5;
+
+for(let n=0;n<10;n++){
+const conditional=(m.counts[n]+1.5*baseProb[n])/denominator;
+const ratio=Math.max(.20,Math.min(5,conditional/Math.max(baseProb[n],1e-9)));
+logScores[n]+=weight*reliability*Math.log(ratio);
+}
+});
+
+const maxLog=Math.max(...logScores);
+const expScores=logScores.map(v=>Math.exp(v-maxLog));
+const scoreTotal=expScores.reduce((a,b)=>a+b,0);
+
+const ranked=expScores.map((score,n)=>({
+n,score,p:pct(score,scoreTotal)
+})).sort((a,b)=>b.score-a.score);
+
+const bigBase=baseProb.reduce((sum,v,n)=>sum+(isBig(n)?v:0),0);
+const lastType=type(hist[hist.length-1]);
+let support=0,bigAfter=0;
+
+for(let i=0;i<hist.length-1;i++){
+if(type(hist[i])===lastType){
+support++;
+if(isBig(hist[i+1]))bigAfter++;
+}
+}
+
+const transitionBig=(bigAfter+2)/(support+4);
+const transitionWeight=Math.min(.25,(support/(support+18))*.25);
+const big=100*(bigBase*(1-transitionWeight)+transitionBig*transitionWeight);
+
+return{
+big,small:100-big,ranked,
+a100:hist.slice(-100),
+a200:hist
+};
+}
+
+function createPredictionSnapshot(){
+const p=calculatePrediction();
+if(!p)return null;
+const bs=p.big>=p.small?"BIG":"SMALL";
+const nums=p.ranked.slice(0,2).map(x=>x.n);
+return{bs,nums,big:p.big,small:p.small};
+}
+
+function addResult(n){
+const snap=createPredictionSnapshot();
+if(snap){
+const actualType=type(n);
+const bsWin=snap.bs===actualType;
+const numberWin=snap.nums.includes(n);
+predictionRecords.push({
+bs:snap.bs,nums:snap.nums,actual:n,
+bsWin,numberWin,time:Date.now()
+});
+}
+data.push(n);
+save();
+render();
+}
+
+function currentWL(records){
+if(!records.length)return{type:null,len:0};
+const last=records[records.length-1].bsWin?"WIN":"LOSS";
+let len=1;
+for(let i=records.length-2;i>=0;i--){
+const v=records[i].bsWin?"WIN":"LOSS";
+if(v===last)len++;
+else break;
+}
+return{type:last,len};
+}
+
+function maxStreak(records){
+let maxWin=0,maxLoss=0,win=0,loss=0;
+records.forEach(r=>{
+if(r.bsWin){
+win++;loss=0;
+maxWin=Math.max(maxWin,win);
+}else{
+loss++;win=0;
+maxLoss=Math.max(maxLoss,loss);
+}
+});
+return{maxWin,maxLoss,total:records.length};
+}
+
+function render(){
+const N=data.length;
+$("total").textContent=N;
+$("latest").textContent=N?data[N-1]:"—";
+$("curType").textContent=N?type(data[N-1]):"—";
+
+const p=calculatePrediction();
+
+if(p){
+const bs=p.big>=p.small?"BIG":"SMALL";
+$("finalBS").textContent=bs;
+$("bigProb").textContent=p.big.toFixed(1)+"%";
+$("smallProb").textContent=p.small.toFixed(1)+"%";
+$("sample").textContent=p.a200.length;
+$("strength").textContent=strength(Math.abs(p.big-p.small),p.a200.length);
+
+const top=p.ranked.slice(0,2);
+$("topNumbers").innerHTML=top.map(x=>
+`<span class="num">${x.n}</span>`).join("");
+
+$("numberReason").textContent=top.map(x=>
+`${x.n}: relative score ${x.p.toFixed(1)}%`).join(" • ");
+
+$("windows").innerHTML=[20,50,100,200].map(w=>{
+const c=counts(data.slice(-w));
+return `<span class="badge">Last ${w}: BIG ${c.bigPct.toFixed(1)}% • SMALL ${c.smallPct.toFixed(1)}%</span>`;
+}).join("");
+
+}else{
+$("finalBS").textContent="—";
+$("bigProb").textContent="—";
+$("smallProb").textContent="—";
+$("sample").textContent="0";
+$("topNumbers").textContent="—";
+$("strength").textContent="NO DATA";
+}
+
+const wl=currentWL(predictionRecords);
+$("curWL").textContent=wl.type?wl.type+" × "+wl.len:"—";
+$("curWL").className="value "+(wl.type==="WIN"?"good":wl.type==="LOSS"?"bad":"");
+
+renderPatterns();
+renderStreaks();
+renderHistory();
+}
+
+function listText(list){
+if(!list.length)return "No repeated evidence.";
+return list.slice(0,5).map(x=>`${x.n} (${x.v}×)`).join(" • ");
+}
+
+function renderPatterns(){
+if(data.length<2){
+$("oneStep").textContent="Need at least 2 results.";
+return;
+}
+
+const arr=data.slice(-200);
+const last=arr[arr.length-1];
+
+$("oneStep").textContent=listText(transition(arr,last));
+$("twoStep").textContent=listText(conditionalNext(arr,2));
+$("threeStep").textContent=listText(conditionalNext(arr,3));
+
+$("skip").innerHTML=`1-result skip:
+${listText(skipNext(arr,1))}
+<br>
+2-result skip:
+${listText(skipNext(arr,2))}`;
+
+const bt=bsTransition(arr);
+$("bsPatterns").innerHTML=Object.entries(bt).map(([k,v])=>
+`<span class="badge">${k} → BIG ${v.BIG}× / SMALL ${v.SMALL}×</span>`
+).join("");
+
+const gs=gapStats(arr).sort((a,b)=>a.since-b.since).slice(0,6);
+$("gap").innerHTML=gs.length?
+gs.map(x=>`<span class="badge">${x.n}: ${x.count}× • avg gap ${x.avg.toFixed(1)} • since ${x.since}</span>`).join("")
+:"Need repeated numbers.";
+
+const freq=Array(10).fill(0);
+arr.forEach(n=>freq[n]++);
+const ranked=freq.map((v,n)=>({n,v})).sort((a,b)=>b.v-a.v);
+
+$("hotcold").innerHTML=`Hot:
+${ranked.slice(0,3).map(x=>x.n+" ("+x.v+"×)").join(", ")}
+<br>
+Cold:
+${ranked.slice(-3).reverse().map(x=>x.n+" ("+x.v+"×)").join(", ")}`;
+
+const sig=[];
+if(conditionalNext(arr,2).length)sig.push("2-number pattern");
+if(conditionalNext(arr,3).length)sig.push("3-number pattern");
+if(skipNext(arr,1).length)sig.push("1-skip pattern");
+if(skipNext(arr,2).length)sig.push("2-skip pattern");
+if(transition(arr,last).length)sig.push("1-step transition");
+
+$("signals").innerHTML=sig.map(s=>
+`<span class="badge">${s} found</span>`).join("")||"No supporting pattern yet.";
+}
+
+function renderStreaks(){
+const c=currentWL(predictionRecords);
+$("currentWL").textContent=c.type?c.type+" × "+c.len:"—";
+$("currentWL").className="pred "+(c.type==="WIN"?"good":c.type==="LOSS"?"bad":"");
+
+$("wlDetail").textContent=c.type?
+"Current Big/Small prediction streak. Each new result evaluates the previous prediction."
+:"Prediction streak starts after the first prediction is generated.";
+
+const r100=predictionRecords.slice(-100);
+const r200=predictionRecords.slice(-200);
+const s100=maxStreak(r100);
+const s200=maxStreak(r200);
+
+$("streak100").innerHTML=r100.length?
+`Max WIN: <b class="good">${s100.maxWin} ×</b> • Max LOSS: <b class="bad">${s100.maxLoss} ×</b> • Evaluated: ${s100.total}`
+:"Need more evaluated predictions.";
+
+$("streak200").innerHTML=r200.length?
+`Max WIN: <b class="good">${s200.maxWin} ×</b> • Max LOSS: <b class="bad">${s200.maxLoss} ×</b> • Evaluated: ${s200.total}`
+:"Need more evaluated predictions.";
+
+if(r200.length){
+const wins=r200.filter(r=>r.bsWin).length;
+$("backtest").textContent=`Last 200 prediction records: Big/Small historical accuracy ${pct(wins,r200.length).toFixed(1)}% (${wins}/${r200.length}). Historical only — not a guarantee.`;
+}else{
+$("backtest").textContent="Need more evaluated predictions.";
+}
+}
+
+function renderHistory(){
+const h=data.slice(-100);
+$("historyList").innerHTML=h.map(n=>
+`<span class="pill">${n}</span>`).join("")||"No results.";
+$("fullHistory").textContent=data.length?data.join(" → "):"No results.";
+}
 
 render();
+})();
 </script>
 </body>
 </html>
