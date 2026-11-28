@@ -4,467 +4,510 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Number Prediction</title>
-
+<title>Advanced Number Probability Analyzer</title>
 <style>
+:root{
+ --bg:#080d18;--panel:#111b2d;--panel2:#17243a;
+ --text:#edf3ff;--muted:#8fa2c1;--line:#273650;
+ --blue:#3987ff;--green:#20c997;--red:#ff596b;
+ --yellow:#ffc857;
+}
 *{box-sizing:border-box}
-body{
- margin:0;background:#0b1020;color:#edf2ff;
- font-family:Arial,sans-serif;padding:16px;
-}
-.container{max-width:950px;margin:auto}
+body{margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,sans-serif;padding:15px}
+.container{max-width:1100px;margin:auto}
 header{text-align:center;padding:20px 0}
-header h1{margin:0;color:#65a8ff;font-size:27px}
-header p{color:#8e9bb7;font-size:13px}
-.card{
- background:#141d32;border:1px solid #263653;
- border-radius:14px;padding:16px;margin-bottom:15px;
-}
+h1{font-size:25px;margin:0 0 8px}
+.subtitle{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:1px solid var(--line);
+ border-radius:13px;padding:16px;margin:13px 0}
 h2{font-size:17px;margin:0 0 14px}
-.stats{
- display:grid;grid-template-columns:repeat(4,1fr);gap:9px
-}
-.stat{
- background:#1b2943;padding:13px 7px;border-radius:10px;
- text-align:center
-}
-.stat small{display:block;color:#9baac5;font-size:11px}
-.stat strong{display:block;font-size:22px;margin-top:7px}
-.blue{color:#65a8ff}.green{color:#3cdb9b}
-.red{color:#ff737d}.yellow{color:#ffd166}
-.buttons{
- display:grid;grid-template-columns:repeat(5,1fr);gap:9px
-}
-.num{
- border:0;border-radius:10px;padding:15px 5px;
- font-size:22px;font-weight:bold;color:white;
- background:#263c61;cursor:pointer
-}
-.num.small{background:#176b64}
-.num.big{background:#69458c}
-.num:active{transform:scale(.95)}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-button,.filelabel{
- border:0;border-radius:8px;padding:11px 14px;
- cursor:pointer;font-weight:bold;background:#263c61;color:white;
- font-size:12px
-}
-button.primary{background:#2877d5}
-button.danger{background:#a83d4b}
-button.success{background:#167b59}
-button:disabled{opacity:.4;cursor:not-allowed}
-input[type=file]{display:none}
-.filelabel{display:inline-block}
-table{width:100%;border-collapse:collapse;font-size:12px}
-th,td{padding:11px 7px;text-align:center;border-bottom:1px solid #293751}
-th{color:#8fa9d1}
-.bar{height:7px;background:#263650;border-radius:10px;margin-top:6px;overflow:hidden}
-.fill{height:100%;background:#459aff;border-radius:10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.result{
- background:#1b2943;border-radius:10px;padding:13px;
- margin-top:9px
-}
-.result strong{font-size:22px;color:#68aaff}
-.muted{color:#9baac5;font-size:12px}
-.history{
- display:flex;flex-wrap:wrap;gap:7px;
- max-height:230px;overflow:auto
-}
-.history span{
- padding:9px 12px;border-radius:8px;font-weight:bold;
- background:#176b64
-}
-.history span.big{background:#69458c}
-.notice{font-size:11px;color:#9baac5;line-height:1.6}
-.empty{color:#8e9bb7;text-align:center;padding:20px}
-@media(max-width:520px){
- body{padding:10px}
- .stats{grid-template-columns:repeat(2,1fr)}
- .grid2{grid-template-columns:1fr}
- .num{padding:14px 3px}
+h3{font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--panel2);padding:13px;border-radius:10px}
+.stat small{display:block;color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:23px;margin-top:7px}
+.buttons{display:flex;flex-wrap:wrap;gap:8px}
+button,.filebtn{border:0;border-radius:8px;padding:11px 14px;
+ background:var(--blue);color:white;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.97)}
+.num{width:calc(20% - 7px);min-width:48px;font-size:20px;
+ padding:15px 5px;background:var(--panel2);border:1px solid var(--line)}
+.num.small{border-bottom:3px solid var(--blue)}
+.num.big{border-bottom:3px solid var(--green)}
+.secondary{background:#263750}
+.danger{background:#b9384b}
+.success{background:#087d62}
+.yellow{background:#986d12}
+input,select{background:var(--panel2);color:white;border:1px solid var(--line);
+ border-radius:7px;padding:10px;max-width:100%}
+.muted{color:var(--muted);font-size:12px}
+.result{font-size:23px;font-weight:bold;margin:8px 0}
+.bigtext{color:var(--green)}
+.smalltext{color:#63a8ff}
+.bar{height:9px;background:#263750;border-radius:20px;overflow:hidden;margin:6px 0 12px}
+.bar span{display:block;height:100%;background:var(--blue)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:center}
+th{color:var(--muted)}
+.tag{padding:4px 8px;border-radius:5px;background:#263750}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:var(--panel2);padding:12px;border-radius:9px}
+.card strong{font-size:19px}
+.history{display:flex;flex-wrap:wrap;gap:6px;max-height:180px;overflow:auto}
+.ball{width:34px;height:34px;border-radius:50%;display:grid;
+ place-items:center;font-weight:bold;background:#263750}
+.ball.big{background:#087d62}
+.ball.small{background:#245ca5}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.tabs button{background:var(--panel2)}
+.tabs button.active{background:var(--blue)}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:600px){
+ body{padding:9px}.grid{grid-template-columns:repeat(2,1fr)}
+ .cards{grid-template-columns:1fr}h1{font-size:21px}
+ .panel{padding:12px}.num{font-size:18px}
 }
 </style>
 </head>
-
 <body>
 <div class="container">
-
 <header>
- <h1>AI NUMBER ANALYZER</h1>
- <p>Number Prediction • Probability • Pattern Analysis</p>
+ <h1>⚡ Advanced Number Analyzer</h1>
+ <div class="subtitle">Frequency • Pattern Detection • Probability • Sequence Analysis</div>
 </header>
 
-<div class="card">
- <h2>Dashboard Overview</h2>
- <div class="stats">
+<section class="panel">
+ <h2>📊 Main Dashboard</h2>
+ <div class="grid">
   <div class="stat"><small>Total Results</small><strong id="total">0</strong></div>
-  <div class="stat"><small>SMALL (0–4)</small><strong class="green" id="small">0</strong></div>
-  <div class="stat"><small>BIG (5–9)</small><strong class="red" id="big">0</strong></div>
-  <div class="stat"><small>Latest Result</small><strong class="blue" id="latest">-</strong></div>
+  <div class="stat"><small>SMALL (0–4)</small><strong id="smallCount">0</strong></div>
+  <div class="stat"><small>BIG (5–9)</small><strong id="bigCount">0</strong></div>
+  <div class="stat"><small>Latest Number</small><strong id="latest">—</strong></div>
  </div>
-</div>
+</section>
 
-<div class="card">
- <h2>Manual Number Entry</h2>
- <p class="muted">Select the actual result from 0 to 9.</p>
+<section class="panel">
+ <h2>➕ Enter Result</h2>
  <div class="buttons" id="numberButtons"></div>
- <div class="actions">
-  <button class="primary" onclick="undo()" id="undoBtn" disabled>↶ Undo</button>
-  <button class="danger" onclick="clearHistory()">Clear All</button>
+ <p class="muted">0–4 = SMALL | 5–9 = BIG. Select the actual result.</p>
+ <div class="buttons">
+  <button class="secondary" onclick="undo()">↩ Undo</button>
+  <button class="danger" onclick="clearAll()">Clear All</button>
  </div>
- <p class="notice">0–4 = SMALL | 5–9 = BIG. Results are saved automatically in this browser.</p>
-</div>
+</section>
 
-<div class="card">
- <h2>Data Import / Export</h2>
- <div class="actions">
-  <button class="success" onclick="exportJSON()">Download JSON</button>
-  <button class="success" onclick="exportCSV()">Download CSV</button>
-  <label class="filelabel" for="jsonFile">Upload JSON</label>
-  <input type="file" id="jsonFile" accept=".json,application/json">
-  <label class="filelabel" for="csvFile">Upload CSV</label>
-  <input type="file" id="csvFile" accept=".csv,text/csv">
+<section class="panel">
+ <h2>🤖 Probability Prediction</h2>
+ <div class="grid">
+  <div class="stat"><small>SMALL Probability</small><strong id="smallProb">50%</strong></div>
+  <div class="stat"><small>BIG Probability</small><strong id="bigProb">50%</strong></div>
+  <div class="stat"><small>Likely Number 1</small><strong id="likely1">—</strong></div>
+  <div class="stat"><small>Likely Number 2</small><strong id="likely2">—</strong></div>
  </div>
- <p class="notice">Import records are validated. Duplicate records are checked using their IDs. Existing records are preserved during import.</p>
-</div>
-
-<div class="card">
- <h2>BIG / SMALL Probability</h2>
- <div class="grid2">
-  <div class="result">
-   <span class="muted">SMALL Probability</span>
-   <strong id="smallProb">0%</strong>
-   <div class="bar"><div class="fill" id="smallBar"></div></div>
-  </div>
-  <div class="result">
-   <span class="muted">BIG Probability</span>
-   <strong id="bigProb">0%</strong>
-   <div class="bar"><div class="fill" id="bigBar"></div></div>
-  </div>
+ <div class="result" id="prediction">Waiting for data...</div>
+ <div class="muted" id="predictionReason">Enter results to begin analysis.</div>
+ <div class="buttons" style="margin-top:13px">
+  <button onclick="makePrediction()">Generate Prediction</button>
  </div>
- <p class="notice" id="probNote">Add results to calculate historical probabilities.</p>
-</div>
+ <p class="muted">Probabilities are estimates from entered historical data, not guaranteed future outcomes.</p>
+</section>
 
-<div class="card">
- <h2>Number Frequency Analysis</h2>
+<section class="panel">
+ <h2>🎯 Prediction Records</h2>
+ <div class="grid">
+  <div class="stat"><small>Resolved</small><strong id="resolved">0</strong></div>
+  <div class="stat"><small>Wins</small><strong id="wins">0</strong></div>
+  <div class="stat"><small>Losses</small><strong id="losses">0</strong></div>
+  <div class="stat"><small>Win Rate</small><strong id="winRate">0%</strong></div>
+ </div>
+ <div class="cards" style="margin-top:12px">
+  <div class="card"><small class="muted">Current Win Streak</small><div class="result" id="winStreak">0</div></div>
+  <div class="card"><small class="muted">Current Loss Streak</small><div class="result" id="lossStreak">0</div></div>
+ </div>
+ <div class="tablewrap" style="margin-top:12px">
+ <table>
+ <thead><tr><th>Date</th><th>Prediction</th><th>Actual</th><th>Status</th></tr></thead>
+ <tbody id="predictionTable"></tbody>
+ </table>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>🔍 Analysis Window</h2>
+ <div class="tabs" id="windowTabs">
+  <button class="active" onclick="setWindow(20,this)">Last 20</button>
+  <button onclick="setWindow(50,this)">Last 50</button>
+  <button onclick="setWindow(100,this)">Last 100</button>
+  <button onclick="setWindow(200,this)">Last 200</button>
+  <button onclick="setWindow(0,this)">All Data</button>
+ </div>
+ <div class="grid">
+  <div class="stat"><small>Window Results</small><strong id="windowTotal">0</strong></div>
+  <div class="stat"><small>Window SMALL</small><strong id="windowSmall">0</strong></div>
+  <div class="stat"><small>Window BIG</small><strong id="windowBig">0</strong></div>
+  <div class="stat"><small>Most Frequent</small><strong id="mostFrequent">—</strong></div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>🔢 Number Frequency Analysis</h2>
  <div id="frequency"></div>
-</div>
+</section>
 
-<div class="card">
- <h2>Prediction Center</h2>
- <div class="grid2">
-  <div class="result">
-   <span class="muted">Most Frequent Group</span>
-   <h2 id="groupPrediction">-</h2>
-   <span class="muted">Based on historical frequency</span>
-  </div>
-  <div class="result">
-   <span class="muted">Top 3 Numbers</span>
-   <h2 id="topNumbers">-</h2>
-   <span class="muted">Ranked by historical frequency</span>
-  </div>
+<section class="panel">
+ <h2>🔄 After-1 Pattern</h2>
+ <p class="muted">What numbers appeared immediately after each number?</p>
+ <div class="tablewrap"><table>
+ <thead><tr><th>Previous</th><th>Most Common Next</th><th>Occurrences</th><th>Frequency</th></tr></thead>
+ <tbody id="after1"></tbody></table></div>
+</section>
+
+<section class="panel">
+ <h2>🔁 After-2 Pattern</h2>
+ <p class="muted">What number appeared after a two-number sequence?</p>
+ <div class="tablewrap"><table>
+ <thead><tr><th>Pair</th><th>Next Number</th><th>Count</th></tr></thead>
+ <tbody id="after2"></tbody></table></div>
+</section>
+
+<section class="panel">
+ <h2>⏭️ Skip-One Pattern</h2>
+ <p class="muted">Number appearing two positions after the selected number.</p>
+ <div class="tablewrap"><table>
+ <thead><tr><th>Starting Number</th><th>Common Result</th><th>Count</th></tr></thead>
+ <tbody id="skipOne"></tbody></table></div>
+</section>
+
+<section class="panel">
+ <h2>🔗 Two-Number Pair Analysis</h2>
+ <p class="muted">Find repeated pairs and the numbers that followed them.</p>
+ <div class="tablewrap"><table>
+ <thead><tr><th>Pair</th><th>Occurrences</th><th>Most Common Next</th><th>Next Count</th></tr></thead>
+ <tbody id="pairAnalysis"></tbody></table></div>
+</section>
+
+<section class="panel">
+ <h2>🧬 Three-Number Sequence Analysis</h2>
+ <p class="muted">Find repeated triples and their following numbers.</p>
+ <div class="tablewrap"><table>
+ <thead><tr><th>Triple</th><th>Occurrences</th><th>Next Number</th><th>Count</th></tr></thead>
+ <tbody id="tripleAnalysis"></tbody></table></div>
+</section>
+
+<section class="panel">
+ <h2>📈 BIG / SMALL Statistics</h2>
+ <div class="cards">
+  <div class="card"><strong class="smalltext">SMALL</strong><div id="smallStats">0</div><div class="bar"><span id="smallBar"></span></div></div>
+  <div class="card"><strong class="bigtext">BIG</strong><div id="bigStats">0</div><div class="bar"><span id="bigBar"></span></div></div>
  </div>
- <p class="notice">These are statistical rankings, not guaranteed future predictions. Historical frequency does not prove future probability.</p>
-</div>
+ <h3>Recent BIG / SMALL Sequence</h3>
+ <div class="history" id="sideHistory"></div>
+</section>
 
-<div class="card">
- <h2>Two Number Pair Analysis</h2>
- <div id="pairAnalysis" class="empty">Enter at least 3 results to analyse pairs.</div>
-</div>
+<section class="panel">
+ <h2>🕘 Complete Number History</h2>
+ <div class="muted" id="historyInfo">0 results</div>
+ <div class="history" id="history"></div>
+</section>
 
-<div class="card">
- <h2>Recent Result History</h2>
- <div id="history" class="history">
-  <div class="empty">No results entered yet.</div>
+<section class="panel">
+ <h2>💾 Backup & Restore</h2>
+ <div class="buttons">
+  <button class="success" onclick="exportBackup()">Download JSON Backup</button>
+  <button class="secondary" onclick="document.getElementById('importFile').click()">Import JSON Backup</button>
+  <input type="file" id="importFile" accept=".json,application/json" hidden onchange="importBackup(event)">
  </div>
-</div>
+ <p class="muted">Import adds the selected historical results to your existing data. Export saves results and prediction records together.</p>
+</section>
 
-<div class="card">
- <h2>Data Information</h2>
- <div class="stats">
-  <div class="stat"><small>Saved Records</small><strong id="saved">0</strong></div>
-  <div class="stat"><small>Last Update</small><strong id="lastUpdate" style="font-size:12px">-</strong></div>
- </div>
- <p class="notice">Storage: Browser LocalStorage. This initial version does not yet have cloud synchronization or automatic live data.</p>
-</div>
-
-<footer class="notice" style="text-align:center;padding:15px">
- AI Number Analyzer v1.0 | Statistical Analysis System
+<footer>
+Advanced Number Probability Analyzer<br>
+Historical analysis only. No algorithm can guarantee random outcomes.
 </footer>
-
 </div>
 
 <script>
-const STORAGE_KEY = "aiNumberAnalyzer_v1";
+"use strict";
 
-let records = [];
-let undoStack = [];
+/* ORIGINAL STORAGE KEYS: KEEP THESE UNCHANGED */
+const DATA_KEY = "numberAnalyzerData";
+const PRED_KEY = "predictionRecords";
+
+let results = [];
+let predictions = [];
+let currentWindow = 20;
+
+function loadArray(key){
+ try{
+  const value = JSON.parse(localStorage.getItem(key) || "[]");
+  return Array.isArray(value) ? value : [];
+ }catch(e){return [];}
+}
+
+function normalizeNumber(item){
+ if(typeof item === "number") return Number.isInteger(item)&&item>=0&&item<=9?item:null;
+ if(typeof item === "string" && /^\d$/.test(item)) return Number(item);
+ if(item && typeof item === "object"){
+  const n = item.number ?? item.value ?? item.result ?? item.digit;
+  if(typeof n === "number" && Number.isInteger(n)&&n>=0&&n<=9)return n;
+  if(typeof n === "string" && /^\d$/.test(n))return Number(n);
+ }
+ return null;
+}
 
 function loadData(){
- try{
-  const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
-  if(Array.isArray(data)){
-   records = data.filter(r =>
-    r && Number.isInteger(r.number) &&
-    r.number >= 0 && r.number <= 9 &&
-    typeof r.id === "string"
-   );
-  }
- }catch(e){
-  records = [];
- }
+ results = loadArray(DATA_KEY).map(normalizeNumber).filter(n=>n!==null);
+ predictions = loadArray(PRED_KEY);
+ saveData();
 }
 
 function saveData(){
- try{
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(records));
- }catch(e){
-  alert("Storage full. Please download a backup.");
- }
+ localStorage.setItem(DATA_KEY,JSON.stringify(results));
+ localStorage.setItem(PRED_KEY,JSON.stringify(predictions));
+}
+
+function side(n){return n<=4?"SMALL":"BIG";}
+function pct(a,b){return b?((a/b)*100).toFixed(1)+"%":"0%";}
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function windowData(){
+ return currentWindow===0?results:results.slice(-currentWindow);
+}
+function counts(arr){
+ const c=Array(10).fill(0);
+ arr.forEach(n=>c[n]++);
+ return c;
+}
+function sortedCounts(c){
+ return c.map((count,n)=>({n,count})).sort((a,b)=>b.count-a.count||a.n-b.n);
+}
+function mostCommon(list){
+ const c=counts(list);
+ return sortedCounts(c)[0];
+}
+function frequencyHTML(arr){
+ const c=counts(arr),total=arr.length;
+ return c.map((v,n)=>`
+ <div style="margin:12px 0">
+ <div style="display:flex;justify-content:space-between">
+ <b>Number ${n} (${side(n)})</b><span>${v} times • ${pct(v,total)}</span>
+ </div><div class="bar"><span style="width:${total?v/total*100:0}%"></span></div>
+ </div>`).join("");
+}
+function renderNumberButtons(){
+ document.getElementById("numberButtons").innerHTML=Array.from({length:10},(_,n)=>
+ `<button class="num ${n<=4?"small":"big"}" onclick="addNumber(${n})">${n}</button>`
+ ).join("");
 }
 
 function addNumber(n){
- undoStack.push([...records]);
- records.push({
-  id:crypto.randomUUID ? crypto.randomUUID() :
-     Date.now()+"-"+Math.random(),
-  number:n,
-  type:n<=4?"SMALL":"BIG",
-  timestamp:new Date().toISOString()
- });
+ if(!Number.isInteger(n)||n<0||n>9)return;
+ results.push(n);
+ // Resolve the latest pending prediction against this new actual result.
+ const pending=[...predictions].reverse().find(p=>!p.status || p.status==="PENDING");
+ if(pending){
+  pending.actual=n;
+  pending.actualSide=side(n);
+  pending.status=pending.predictedSide===side(n)?"WIN":"LOSS";
+  pending.resolvedAt=new Date().toISOString();
+ }
  saveData();
  render();
 }
 
 function undo(){
- if(!undoStack.length)return;
- records=undoStack.pop();
- saveData();
- render();
-}
-
-function clearHistory(){
- if(!records.length)return;
- if(confirm("Are you sure? This will delete all saved records.")){
-  undoStack.push([...records]);
-  records=[];
-  saveData();
-  render();
+ if(!results.length){alert("No result to undo.");return;}
+ results.pop();
+ // Keep the prediction records; reopen the latest result-linked record.
+ const last=[...predictions].reverse().find(p=>p.actual!==undefined);
+ if(last){
+  delete last.actual;delete last.actualSide;delete last.status;delete last.resolvedAt;
  }
+ saveData();render();
 }
 
-function percent(a,b){
- return b ? (a/b*100).toFixed(1) : "0.0";
+function clearAll(){
+ if(!confirm("Delete ALL results and prediction records? Download a backup first if needed."))return;
+ results=[];predictions=[];
+ saveData();render();
 }
 
-function renderButtons(){
- const box=document.getElementById("numberButtons");
- box.innerHTML="";
- for(let i=0;i<=9;i++){
-  const b=document.createElement("button");
-  b.className="num "+(i<=4?"small":"big");
-  b.textContent=i;
-  b.onclick=()=>addNumber(i);
-  box.appendChild(b);
+function makePrediction(){
+ if(results.length<2){
+  alert("Enter at least 2 results first.");return;
  }
-}
+ const arr=results;
+ const last=arr[arr.length-1];
+ const c=counts(arr);
+ const total=arr.length;
+ let small=c.slice(0,5).reduce((a,b)=>a+b,0);
+ let big=total-small;
 
-function render(){
- const total=records.length;
- const small=records.filter(r=>r.number<=4).length;
- const big=total-small;
- const latest=total?records[total-1].number:"-";
+ // Smoothed historical BIG/SMALL estimates.
+ let smallScore=small+2.5,bigScore=big+2.5;
 
- document.getElementById("total").textContent=total;
- document.getElementById("small").textContent=small;
- document.getElementById("big").textContent=big;
- document.getElementById("latest").textContent=latest;
- document.getElementById("saved").textContent=total;
- document.getElementById("undoBtn").disabled=!undoStack.length;
+ // Recent results get extra weight.
+ const recent=arr.slice(-20);
+ const rs=recent.filter(n=>n<=4).length;
+ const rb=recent.length-rs;
+ smallScore+=rs*.35;bigScore+=rb*.35;
 
- const last=total?new Date(records[total-1].timestamp):null;
- document.getElementById("lastUpdate").textContent=
-  last?last.toLocaleTimeString():"-";
+ // One-step transition evidence.
+ const next=Array(10).fill(0);
+ for(let i=0;i<arr.length-1;i++){
+  if(arr[i]===last)next[arr[i+1]]++;
+ }
+ const nextTotal=next.reduce((a,b)=>a+b,0);
+ const nextSmall=next.slice(0,5).reduce((a,b)=>a+b,0);
+ const nextBig=next.slice(5).reduce((a,b)=>a+b,0);
+ smallScore+=nextTotal?nextSmall*1.2:0;
+ bigScore+=nextTotal?nextBig*1.2:0;
 
- const sp=percent(small,total);
- const bp=percent(big,total);
- document.getElementById("smallProb").textContent=sp+"%";
- document.getElementById("bigProb").textContent=bp+"%";
- document.getElementById("smallBar").style.width=sp+"%";
- document.getElementById("bigBar").style.width=bp+"%";
+ const sum=smallScore+bigScore;
+ const sp=smallScore/sum*100,bp=bigScore/sum*100;
+ const predictedSide=sp>=bp?"SMALL":"BIG";
 
- document.getElementById("probNote").textContent=total?
-  "Calculated from "+total+" historical records. These are observed frequencies.":
-  "Add results to calculate historical probabilities.";
+ // Candidate numbers use historical frequency + transition evidence.
+ const scores=c.map((v,n)=>v+1);
+ for(let n=0;n<10;n++) scores[n]+=next[n]*2;
+ const ranked=scores.map((score,n)=>({n,score}))
+  .sort((a,b)=>b.score-a.score||a.n-b.n);
+ const candidates=ranked.filter(x=>side(x.n)===predictedSide);
+ const first=candidates[0]?.n??ranked[0].n;
+ const second=candidates[1]?.n??ranked[1].n;
 
- // Frequency
- const counts=Array(10).fill(0);
- records.forEach(r=>counts[r.number]++);
- let html="<table><tr><th>Number</th><th>Frequency</th><th>Percentage</th><th>Chart</th></tr>";
- counts.forEach((c,i)=>{
-  const p=percent(c,total);
-  html+=`<tr>
-   <td><b>${i}</b></td>
-   <td>${c}</td>
-   <td>${p}%</td>
-   <td><div class="bar"><div class="fill" style="width:${p}%"></div></div></td>
-  </tr>`;
+ document.getElementById("smallProb").textContent=sp.toFixed(1)+"%";
+ document.getElementById("bigProb").textContent=bp.toFixed(1)+"%";
+ document.getElementById("likely1").textContent=first;
+ document.getElementById("likely2").textContent=second;
+ document.getElementById("prediction").innerHTML=
+ `Predicted: <span class="${predictedSide==="BIG"?"bigtext":"smalltext"}">${predictedSide}</span>`;
+ document.getElementById("predictionReason").textContent=
+ `Based on ${total} results, recent ${recent.length} results and transitions after ${last}.`;
+
+ predictions.push({
+  date:new Date().toISOString(),
+  predictedSide,
+  likelyNumbers:[first,second],
+  smallProbability:Number(sp.toFixed(1)),
+  bigProbability:Number(bp.toFixed(1)),
+  basedOn:total,
+  status:"PENDING"
  });
- html+="</table>";
- document.getElementById("frequency").innerHTML=html;
-
- // Predictions
- if(total){
-  document.getElementById("groupPrediction").textContent=
-   small>big?"SMALL":big>small?"BIG":"TIE";
-  const ranking=counts.map((c,i)=>({n:i,c}))
-   .sort((a,b)=>b.c-a.c || a.n-b.n);
-  document.getElementById("topNumbers").textContent=
-   ranking.slice(0,3).map(x=>x.n).join(" • ");
- }else{
-  document.getElementById("groupPrediction").textContent="-";
-  document.getElementById("topNumbers").textContent="-";
- }
-
- // Pair analysis: what followed each pair
- const pairs={};
- for(let i=0;i<records.length-2;i++){
-  const key=records[i].number+" → "+records[i+1].number;
-  if(!pairs[key])pairs[key]={count:0,next:{}};
-  pairs[key].count++;
-  const next=records[i+2].number;
-  pairs[key].next[next]=(pairs[key].next[next]||0)+1;
- }
- const pairBox=document.getElementById("pairAnalysis");
- const pairRows=Object.entries(pairs)
-  .sort((a,b)=>b[1].count-a[1].count).slice(0,10);
- if(!pairRows.length){
-  pairBox.textContent="Enter at least 3 results to analyse pairs.";
-  pairBox.className="empty";
- }else{
-  pairBox.className="";
-  pairBox.innerHTML="<table><tr><th>Pair</th><th>Occurrences</th><th>Most Frequent Next</th></tr>"+
-   pairRows.map(([key,value])=>{
-    const next=Object.entries(value.next)
-     .sort((a,b)=>b[1]-a[1])[0];
-    return `<tr><td>${key}</td><td>${value.count}</td><td>${next[0]} (${next[1]} times)</td></tr>`;
-   }).join("")+"</table>";
- }
-
- // History
- const history=document.getElementById("history");
- history.innerHTML="";
- if(!total){
-  history.innerHTML='<div class="empty">No results entered yet.</div>';
- }else{
-  records.slice().reverse().forEach((r)=>{
-   const s=document.createElement("span");
-   s.className=r.number>=5?"big":"";
-   s.textContent=r.number;
-   s.title=new Date(r.timestamp).toLocaleString();
-   history.appendChild(s);
-  });
- }
+ saveData();renderRecords();
 }
 
-function downloadFile(name,content,type){
- const blob=new Blob([content],{type});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download=name;a.click();
- URL.revokeObjectURL(url);
+function renderDashboard(){
+ const small=results.filter(n=>n<=4).length;
+ const big=results.length-small;
+ document.getElementById("total").textContent=results.length;
+ document.getElementById("smallCount").textContent=small;
+ document.getElementById("bigCount").textContent=big;
+ document.getElementById("latest").textContent=results.length?results.at(-1):"—";
 }
 
-function exportJSON(){
- downloadFile("prediction-backup.json",
-  JSON.stringify(records,null,2),"application/json");
+function renderWindow(){
+ const arr=windowData(),small=arr.filter(n=>n<=4).length;
+ const big=arr.length-small,c=counts(arr);
+ document.getElementById("windowTotal").textContent=arr.length;
+ document.getElementById("windowSmall").textContent=small;
+ document.getElementById("windowBig").textContent=big;
+ document.getElementById("mostFrequent").textContent=arr.length?mostCommon(arr).n:"—";
+ document.getElementById("frequency").innerHTML=frequencyHTML(arr);
+ document.getElementById("smallStats").textContent=`${small} / ${pct(small,arr.length)}`;
+ document.getElementById("bigStats").textContent=`${big} / ${pct(big,arr.length)}`;
+ document.getElementById("smallBar").style.width=pct(small,arr.length);
+ document.getElementById("bigBar").style.width=pct(big,arr.length);
+ document.getElementById("sideHistory").innerHTML=arr.slice(-100).map(n=>
+ `<span class="tag ${n<=4?"smalltext":"bigtext"}">${side(n)}</span>`).join("");
 }
 
-function csvEscape(value){
- return '"'+String(value).replace(/"/g,'""')+'"';
-}
-
-function exportCSV(){
- const lines=["id,number,type,timestamp"];
- records.forEach(r=>{
-  lines.push([r.id,r.number,r.type,r.timestamp].map(csvEscape).join(","));
- });
- downloadFile("prediction-history.csv",lines.join("\n"),"text/csv");
-}
-
-function importRecords(items){
- if(!Array.isArray(items)){
-  alert("Invalid file format.");return;
+function renderTransitions(){
+ const arr=windowData();
+ let html="";
+ for(let n=0;n<10;n++){
+  const next=[];
+  for(let i=0;i<arr.length-1;i++)if(arr[i]===n)next.push(arr[i+1]);
+  if(!next.length)continue;
+  const m=mostCommon(next);
+  html+=`<tr><td>${n}</td><td>${m.n}</td><td>${next.length}</td><td>${pct(m.count,next.length)}</td></tr>`;
  }
- const valid=items.filter(r=>
-  r && Number.isInteger(Number(r.number)) &&
-  Number(r.number)>=0 && Number(r.number)<=9
- );
- if(!valid.length){
-  alert("No valid number records found.");return;
+ document.getElementById("after1").innerHTML=html||'<tr><td colspan="4">Not enough data</td></tr>';
+
+ const pairMap={};
+ for(let i=0;i<arr.length-2;i++){
+  const key=arr[i]+","+arr[i+1];
+  (pairMap[key]??=[]).push(arr[i+2]);
  }
- const ids=new Set(records.map(r=>r.id));
- const incoming=valid.map(r=>({
-  id:String(r.id || crypto.randomUUID?.() || Date.now()+"-"+Math.random()),
-  number:Number(r.number),
-  type:Number(r.number)<=4?"SMALL":"BIG",
-  timestamp:r.timestamp && !isNaN(Date.parse(r.timestamp))?
-   new Date(r.timestamp).toISOString():new Date().toISOString()
- }));
- const unique=incoming.filter(r=>!ids.has(r.id));
- if(!unique.length){
-  alert("No new records. All records are duplicates.");return;
+ const entries=Object.entries(pairMap).filter(([,v])=>v.length>=1)
+  .sort((a,b)=>b[1].length-a[1].length).slice(0,30);
+ document.getElementById("after2").innerHTML=entries.map(([k,v])=>
+ `<tr><td>${k.replace(","," → ")}</td><td>${mostCommon(v).n}</td><td>${v.length}</td></tr>`
+ ).join("")||'<tr><td colspan="3">Not enough data</td></tr>';
+
+ const skip={};
+ for(let i=0;i<arr.length-2;i++){
+  (skip[arr[i]]??=[]).push(arr[i+2]);
  }
- if(confirm("Import "+unique.length+" new records? Existing records will be preserved.")){
-  undoStack.push([...records]);
-  records.push(...unique);
-  saveData();
-  render();
-  alert(unique.length+" records imported successfully.");
+ document.getElementById("skipOne").innerHTML=Object.entries(skip).map(([k,v])=>{
+ const m=mostCommon(v);
+ return `<tr><td>${k}</td><td>${m.n}</td><td>${m.count}</td></tr>`;
+ }).join("")||'<tr><td colspan="3">Not enough data</td></tr>';
+
+ const pairFull={};
+ for(let i=0;i<arr.length-2;i++){
+  const k=arr[i]+","+arr[i+1];
+  (pairFull[k]??=[]).push(arr[i+2]);
  }
+ document.getElementById("pairAnalysis").innerHTML=
+ Object.entries(pairFull).filter(([,v])=>v.length>=2)
+ .sort((a,b)=>b[1].length-a[1].length).slice(0,30).map(([k,v])=>{
+  const m=mostCommon(v);
+  return `<tr><td>${k.replace(","," → ")}</td><td>${v.length}</td><td>${m.n}</td><td>${m.count}</td></tr>`;
+ }).join("")||'<tr><td colspan="4">No repeated pairs yet</td></tr>';
+
+ const triple={};
+ for(let i=0;i<arr.length-3;i++){
+  const k=arr.slice(i,i+3).join(",");
+  (triple[k]??=[]).push(arr[i+3]);
+ }
+ document.getElementById("tripleAnalysis").innerHTML=
+ Object.entries(triple).filter(([,v])=>v.length>=2)
+ .sort((a,b)=>b[1].length-a[1].length).slice(0,30).map(([k,v])=>{
+  const m=mostCommon(v);
+  return `<tr><td>${k.replaceAll(","," → ")}</td><td>${v.length}</td><td>${m.n}</td><td>${m.count}</td></tr>`;
+ }).join("")||'<tr><td colspan="4">No repeated triples yet</td></tr>';
 }
 
-document.getElementById("jsonFile").addEventListener("change",async e=>{
- const file=e.target.files[0];
- if(!file)return;
- try{
-  const data=JSON.parse(await file.text());
-  const raw = Array.isArray(data) ? data : (Array.isArray(data.numberAnalyzerData) ? data.numberAnalyzerData : []);
-const items = raw.map(x => typeof x === "number" ? {number:x} : x);
-importRecords(items);
- }catch(err){alert("Invalid JSON file.");}
- e.target.value="";
-});
+function renderHistory(){
+ document.getElementById("historyInfo").textContent=results.length+" results • newest first";
+ document.getElementById("history").innerHTML=[...results].reverse().map(n=>
+ `<span class="ball ${n<=4?"small":"big"}">${n}</span>`).join("");
+}
 
-document.getElementById("csvFile").addEventListener("change",async e=>{
- const file=e.target.files[0];
- if(!file)return;
- try{
-  const lines=(await file.text()).replace(/^\uFEFF/,"").trim().split(/\r?\n/);
-  const headers=lines.shift().split(",").map(x=>x.trim().toLowerCase());
-  const numberIndex=headers.indexOf("number");
-  const idIndex=headers.indexOf("id");
-  const timeIndex=headers.indexOf("timestamp");
-  if(numberIndex<0)throw Error("Missing number column");
-
-  const items=lines.map((line,i)=>{
-   const cols=line.match(/("([^"]|"")*"|[^,]*)(,|$)/g)||[];
-   const values=cols.map(x=>x.replace(/,$/,"").replace(/^"|"$/g,"").replace(/""/g,'"'));
-   return {
-    id:idIndex>=0?values[idIndex]:"csv-"+i+"-"+values[numberIndex],
-    number:Number(values[numberIndex]),
-    timestamp:timeIndex>=0?values[timeIndex]:null
-   };
-  });
-  importRecords(items);
- }catch(err){alert("CSV format error: "+err.message);}
- e.target.value="";
-});
-
-loadData();
-renderButtons();
-render();
-</script>
-</body>
-</html>
+function renderRecords(){
+ const resolved=predictions.filter(p=>p.status==="WIN"||p.status==="LOSS");
+ const wins=resolved.filter(p=>p.status==="WIN").length;
+ const losses=resolved.length-wins;
+ document.getElementById("resolved").textContent=resolved.length;
+ document.getElementById("wins").textContent=wins;
+ document.getElementById("losses").textContent=losses;
+ document.getElementById("winRate").textContent=pct(wins,resolved.length);
+ let ws=0,ls=0;
+ for(let i=resolved.length-1;i>=0;i--){
+  if(resolved[i].status==="WIN"&&!ls)ws++;
+  else if(resolved[i].status==="LOSS"&&!ws)ls++;
+  else break;
+ }
+ document.getElementById("winStreak").textContent=ws;
+ document.getElementById("lossStreak").textContent=ls;
+ document.getElementById("predictionTable").innerHTML=
+ [...predictions].reverse().slice(0,50).map(p=>{
+  const date=p.date?new Date(p.date).toLocaleString():"—";
+  return `<tr><td>${escapeHTML(date)}</td>
+  <td>${escapeHTML(p.predictedSide??p.prediction??"—")}</td>
+  <td>${p.actual===undefined?"—":escapeHTML(p.actual)
